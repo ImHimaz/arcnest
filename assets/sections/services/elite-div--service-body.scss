@@ -1,0 +1,8 @@
+// Label: Service Body
+// elite/div → Block Classes, under "Services". The care band's words
+// (eyebrow, heading and a line), between its icon and its button.
+@use "../../styles/abstracts" as *;
+
+.elite-div--service-body {
+	min-width: 0;
+}

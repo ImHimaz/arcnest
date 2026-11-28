@@ -1,0 +1,68 @@
+// Label: Service Care
+// elite/div → Block Classes, under "Services" (with Service). The purple band
+// both doors lead to: the icon, the words (Service Body: eyebrow, heading,
+// a line) and a lime button. Stacked on phones and tablets; one row from
+// laptops.
+@use "../../styles/abstracts" as *;
+
+// With .elite-div--service, to win over its defaults (that file builds
+// after this one).
+.elite-div--service.elite-div--service-care {
+	--elite-eyebrow-color: var(--wp--preset--color--accent);
+	overflow: hidden;
+	border-color: transparent;
+	background:
+		radial-gradient(circle at 92% 0%, rgb(215 223 35 / 0.16), transparent 30%),
+		var(--wp--preset--color--primary);
+
+	&:hover {
+		border-color: transparent;
+		box-shadow: 0 30px 60px -28px rgb(38 6 47 / 0.6);
+	}
+
+	> .div-inner {
+		display: grid;
+		gap: 20px;
+		justify-items: start;
+
+		@include media-breakpoint-up(lg) {
+			grid-template-columns: auto minmax(0, 1fr) auto;
+			gap: 28px;
+			align-items: center;
+		}
+	}
+
+	.elite-icon {
+		display: grid;
+		place-items: center;
+		width: 48px;
+		height: 48px;
+		margin: 0;
+		border-radius: 12px;
+		background: var(--wp--preset--color--accent);
+		color: var(--wp--preset--color--primary);
+
+		svg {
+			width: 24px;
+			height: 24px;
+		}
+	}
+
+	.elite-paragraph--eyebrow {
+		margin-bottom: 6px;
+	}
+
+	h3 {
+		margin-bottom: 8px;
+		color: var(--wp--preset--color--base);
+	}
+
+	.elite-paragraph--service-text {
+		margin: 0;
+		color: rgb(255 255 255 / 0.78);
+	}
+
+	&:hover .elite-button__link {
+		box-shadow: 0 10px 30px -10px rgb(215 223 35 / 0.7);
+	}
+}

@@ -1,0 +1,33 @@
+// Label: Services Doors
+// elite/div → Block Classes, under "Services". The two doors (Service cards),
+// stacked on phones, side by side from tablets, where a dashed line runs
+// from under each one down into the care band below.
+@use "../../styles/abstracts" as *;
+
+.elite-div--services-doors > .div-inner {
+	display: grid;
+	gap: 24px;
+
+	@include media-breakpoint-up(md) {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+
+		// The lines: as tall as the gap to the band (Services Grid).
+		&::before,
+		&::after {
+			content: "";
+			position: absolute;
+			top: 100%;
+			height: 24px;
+			border-left: 2px dashed var(--wp--preset--color--lilac-mid);
+			pointer-events: none;
+		}
+
+		&::before {
+			left: 25%;
+		}
+
+		&::after {
+			left: 75%;
+		}
+	}
+}

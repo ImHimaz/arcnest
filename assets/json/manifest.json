@@ -857,8 +857,16 @@
 				],
 				"elite/div": [
 					{
-						"value": "elite-div--service-featured",
-						"label": "Services › Service Featured"
+						"value": "elite-div--service-agency",
+						"label": "Services › Service Agency"
+					},
+					{
+						"value": "elite-div--service-body",
+						"label": "Services › Service Body"
+					},
+					{
+						"value": "elite-div--service-care",
+						"label": "Services › Service Care"
 					},
 					{
 						"value": "elite-div--service-top",
@@ -867,6 +875,10 @@
 					{
 						"value": "elite-div--service",
 						"label": "Services › Service"
+					},
+					{
+						"value": "elite-div--services-doors",
+						"label": "Services › Services Doors"
 					},
 					{
 						"value": "elite-div--services-grid",

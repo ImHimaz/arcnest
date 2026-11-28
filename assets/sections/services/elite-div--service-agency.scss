@@ -1,0 +1,78 @@
+// Label: Service Agency
+// elite/div → Block Classes, under "Services" (with Service). The slim line
+// for agencies, in a dashed outline: a small icon, one sentence and a link
+// (Service Link), which sits under the sentence on phones and at the end of
+// the row from tablets.
+@use "../../styles/abstracts" as *;
+
+// With .elite-div--service, to win over its defaults (that file builds
+// after this one).
+.elite-div--service.elite-div--service-agency {
+	padding: 20px;
+	border-style: dashed;
+	border-color: var(--wp--preset--color--lilac-mid);
+	border-radius: 14px;
+	background: transparent;
+
+	@include media-breakpoint-up(md) {
+		padding: 18px 24px;
+	}
+
+	&:hover {
+		border-style: solid;
+		background: var(--wp--preset--color--base);
+		box-shadow: none;
+		transform: none;
+	}
+
+	> .div-inner {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		gap: 12px 14px;
+		align-items: start;
+
+		@include media-breakpoint-up(md) {
+			grid-template-columns: auto minmax(0, 1fr) auto;
+			align-items: center;
+			column-gap: 16px;
+		}
+	}
+
+	.elite-icon {
+		display: grid;
+		place-items: center;
+		width: 36px;
+		height: 36px;
+		margin: 0;
+		border-radius: 9px;
+		background: var(--wp--preset--color--lilac);
+		color: var(--wp--preset--color--primary);
+
+		svg {
+			width: 18px;
+			height: 18px;
+		}
+	}
+
+	.elite-paragraph--service-agency {
+		margin: 0;
+		color: var(--wp--preset--color--text);
+
+		strong {
+			color: var(--wp--preset--color--contrast);
+		}
+	}
+
+	// Under the sentence on phones, lined up with it.
+	.elite-button--service-link {
+		grid-column: 2;
+		width: auto;
+		margin: 0;
+		padding: 0;
+		border: 0;
+
+		@include media-breakpoint-up(md) {
+			grid-column: auto;
+		}
+	}
+}

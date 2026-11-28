@@ -1,8 +1,9 @@
 // Label: Service
-// elite/div → Block Classes, under "Services". One card: an icon and a
-// number (Service Top), the title, a one-line promise (Service Tag), a line,
-// three points (a list) and the link (Service Link), which covers the whole
-// card. It lifts on hover.
+// elite/div → Block Classes, under "Services". A card whose link covers it,
+// so a click anywhere opens it; it lifts on hover and its arrow nudges. On
+// its own, a door: the question beside an icon (Service Top), the service,
+// one line and the link (Service Link). With Service Care, the purple band;
+// with Service Agency, the slim line for agencies.
 @use "../../styles/abstracts" as *;
 
 .elite-div--service {
@@ -17,7 +18,7 @@
 		transform $duration-fast $ease;
 
 	@include media-breakpoint-up(md) {
-		padding: 40px;
+		padding: 36px;
 	}
 
 	&:hover {
@@ -26,8 +27,8 @@
 		transform: translateY(-4px);
 	}
 
-	// Static, so the Service Link's ::after covers the whole card, padding
-	// included (Elite Div makes .div-inner relative by default).
+	// Static, so the link's ::after covers the whole card, padding included
+	// (Elite Div makes .div-inner relative by default).
 	> .div-inner {
 		position: static;
 		display: flex;
@@ -36,49 +37,42 @@
 	}
 
 	h3 {
-		margin: 0;
+		margin: 0 0 10px;
 		color: var(--wp--preset--color--contrast);
-	}
-
-	.elite-paragraph--service-tag {
-		margin: 8px 0 16px;
-		color: var(--wp--preset--color--primary);
-
-		@include text-style("body");
-		font-weight: 650;
 	}
 
 	.elite-paragraph--service-text {
-		margin: 0;
+		margin: 0 0 24px;
 		color: var(--wp--preset--color--muted);
 	}
 
-	.core-list--service-points {
-		display: grid;
-		gap: 10px;
-		margin: 24px 0 28px;
-		padding: 0;
-		color: var(--wp--preset--color--contrast);
-		list-style: none;
+	// The card's link: it covers the card, and the card's hover moves it.
+	.elite-button__link {
 
-		@include text-style("body-small");
-		font-weight: 600;
+		&::after {
+			content: "";
+			position: absolute;
+			inset: 0;
+			border-radius: inherit;
+		}
 
-		li {
-			display: flex;
-			gap: 10px;
-			margin: 0;
+		&:hover {
+			transform: none;
+		}
 
-			&::before {
-				content: "";
-				flex: none;
-				width: 18px;
-				height: 18px;
-				margin-top: 3px;
-				border-radius: 50%;
-				background: var(--wp--preset--color--lilac) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234f0f69' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5L20 7'/%3E%3C/svg%3E") center / 11px no-repeat;
+		&:focus-visible {
+			outline: none;
+			box-shadow: none;
+
+			&::after {
+				outline: 2px solid var(--wp--preset--color--primary);
+				outline-offset: 4px;
 			}
 		}
+	}
+
+	&:hover .elite-button__icon--end svg {
+		transform: translateX(4px);
 	}
 }
 
@@ -87,7 +81,8 @@
 	.elite-div--service {
 		transition: none;
 
-		&:hover {
+		&:hover,
+		&:hover .elite-button__icon--end svg {
 			transform: none;
 		}
 	}

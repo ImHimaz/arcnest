@@ -1,37 +1,39 @@
 // Label: Service Top
-// elite/div → Block Classes, under "Services". The icon (purple square, lime
-// icon) at the left and the card's number, large and pale, at the right.
+// elite/div → Block Classes, under "Services". A door's first line: the
+// icon (purple square, lime icon) and the visitor's question beside it.
 @use "../../styles/abstracts" as *;
 
 .elite-div--service-top {
-	margin-bottom: 28px;
+	margin-bottom: 22px;
 
 	> .div-inner {
 		display: flex;
-		align-items: flex-start;
-		justify-content: space-between;
+		gap: 14px;
+		align-items: center;
 	}
 
 	.elite-icon {
 		display: grid;
+		flex: none;
 		place-items: center;
-		width: 60px;
-		height: 60px;
+		width: 48px;
+		height: 48px;
 		margin: 0;
-		border-radius: 14px;
+		border-radius: 12px;
 		background: var(--wp--preset--color--primary);
 		color: var(--wp--preset--color--accent);
 
 		svg {
-			width: 28px;
-			height: 28px;
+			width: 24px;
+			height: 24px;
 		}
 	}
 
-	.elite-paragraph--service-num {
+	.elite-paragraph--service-ask {
 		margin: 0;
-		color: var(--wp--preset--color--line);
+		color: var(--wp--preset--color--primary);
 
-		@include text-style("stat-number");
+		@include text-style("body-small");
+		font-weight: 700;
 	}
 }

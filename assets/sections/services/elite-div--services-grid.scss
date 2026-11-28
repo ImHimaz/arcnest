@@ -1,13 +1,10 @@
 // Label: Services Grid
-// elite/div → Block Classes, under "Services". The cards: two across from
-// laptops, stacked below.
+// elite/div → Block Classes, under "Services". Everything under the heading,
+// one above the other: the doors (Services Doors), the care band (Service
+// Care) and the agency line (Service Agency).
 @use "../../styles/abstracts" as *;
 
 .elite-div--services-grid > .div-inner {
 	display: grid;
 	gap: 24px;
-
-	@include media-breakpoint-up(lg) {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-	}
 }
