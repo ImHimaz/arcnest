@@ -9,12 +9,12 @@
  * @package WpElite
  */
 
-// Our demo site's mobile PageSpeed medians (speed test, round 2c).
+// Our demo site's mobile PageSpeed medians (speed test, round 3, 27 Nov 2026).
 $wp_elite_ours = array(
-	'performance'   => '96',
+	'performance'   => '94',
 	'accessibility' => '100',
 	'lcp'           => '1.2 s',
-	'weight'        => '351 KB',
+	'weight'        => '363 KB',
 );
 
 $wp_elite_rows = '';

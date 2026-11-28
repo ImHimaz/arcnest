@@ -26,8 +26,8 @@ P\service_hero(
 		'card'      => __( 'Same design, rebuilt by us', 'wp-elite' ),
 		'dark'      => true,
 		'rows'      => array(
-			array( '2×', __( '2× lighter pages', 'wp-elite' ), __( '351 KB vs 698 KB per page, same design as the Elementor Pro build', 'wp-elite' ), true ),
-			array( '3.5s', __( '3.5 s sooner', 'wp-elite' ), __( 'fully loaded on a budget phone: 7.1 s vs 10.6 s', 'wp-elite' ), true ),
+			array( '2×', __( '2× lighter pages', 'wp-elite' ), __( '363 KB vs 724 KB per page, same design as the Elementor Pro build', 'wp-elite' ), true ),
+			array( '4.6s', __( '4.6 s sooner', 'wp-elite' ), __( 'fully loaded on a budget phone: 6.9 s vs 11.5 s', 'wp-elite' ), true ),
 			array( '$0', __( '$0 a year', 'wp-elite' ), __( 'in builder licences, for as long as the site runs', 'wp-elite' ), true ),
 		),
 	)
@@ -76,8 +76,8 @@ P\steps(
 // Before and after: label, after the rebuild, on a page builder.
 $wp_elite_rows = array(
 	array( __( 'Yearly licence to keep it running', 'wp-elite' ), __( 'None', 'wp-elite' ), __( '$60–$228 a year (Elementor Pro)', 'wp-elite' ) ),
-	array( __( 'Page weight, same design', 'wp-elite' ), '351 KB', '698 KB' ),
-	array( __( 'Fully loaded on a budget phone', 'wp-elite' ), '7.1 s', '10.6 s' ),
+	array( __( 'Page weight, same design', 'wp-elite' ), '363 KB', '724 KB' ),
+	array( __( 'Fully loaded on a budget phone', 'wp-elite' ), '6.9 s', '11.5 s' ),
 	array( __( 'Accessibility score', 'wp-elite' ), '100', '88' ),
 	array( __( 'Editing', 'wp-elite' ), __( 'WordPress’s own editor, custom blocks', 'wp-elite' ), __( 'Builder panels, easy to break the layout', 'wp-elite' ) ),
 );

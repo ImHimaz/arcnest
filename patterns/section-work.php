@@ -191,8 +191,8 @@ $wp_elite_site = static function ( string $slug, array $tags, string $name, stri
 <!-- /wp:elite/paragraph -->
 
 <?php
-$wp_elite_stat( '2×', __( 'lighter pages to download', 'wp-elite' ), __( '351 KB vs 698 KB', 'wp-elite' ) );
-$wp_elite_stat( '3.5 s', __( 'sooner fully loaded on a budget phone', 'wp-elite' ), __( '7.1 s vs 10.6 s', 'wp-elite' ) );
+$wp_elite_stat( '2×', __( 'lighter pages to download', 'wp-elite' ), __( '363 KB vs 724 KB', 'wp-elite' ) );
+$wp_elite_stat( '4.6 s', __( 'sooner fully loaded on a budget phone', 'wp-elite' ), __( '6.9 s vs 11.5 s', 'wp-elite' ) );
 $wp_elite_stat( '+50%', __( 'more visitors served by the same hosting', 'wp-elite' ), __( '6–7 vs 4–4.6 pages a second', 'wp-elite' ) );
 $wp_elite_button(
 	array(
@@ -215,7 +215,7 @@ $wp_elite_site(
 	__( 'Hearthline Realty', 'wp-elite' ),
 	__( 'A real estate site with property search, filters and enquiries. Five page types, built on WordPress’s own editor.', 'wp-elite' ),
 	'https://demo1.arcnestpreview.com/',
-	98
+	97
 );
 $wp_elite_site(
 	'quillpay',
@@ -223,7 +223,7 @@ $wp_elite_site(
 	__( 'Quillpay', 'wp-elite' ),
 	__( 'A payments app’s site with plans, a plan comparison and a filtered blog. Five page types, with motion that respects reduced-motion settings.', 'wp-elite' ),
 	'https://demo2.arcnestpreview.com/',
-	98
+	96
 );
 ?>
 </div></div>

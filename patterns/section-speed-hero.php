@@ -31,7 +31,7 @@ $wp_elite_facts = array(
 <!-- /wp:elite/paragraph -->
 
 <!-- wp:elite/heading {"level":1,"textStyle":"title-1"} -->
-<h1 class="elite-heading" style="font-family:var(--text-title-1-font-family);font-size:var(--text-title-1-font-size);font-weight:var(--text-title-1-font-weight);line-height:var(--text-title-1-line-height);letter-spacing:var(--text-title-1-letter-spacing);text-transform:var(--text-title-1-text-transform)"><?php esc_html_e( 'Same site, two builders. Ours loads 3.5 s sooner on a budget phone', 'wp-elite' ); ?><span class="elite-span elite-span--dot">.</span></h1>
+<h1 class="elite-heading" style="font-family:var(--text-title-1-font-family);font-size:var(--text-title-1-font-size);font-weight:var(--text-title-1-font-weight);line-height:var(--text-title-1-line-height);letter-spacing:var(--text-title-1-letter-spacing);text-transform:var(--text-title-1-text-transform)"><?php esc_html_e( 'Same site, two builders. Ours loads 4.6 s sooner on a budget phone', 'wp-elite' ); ?><span class="elite-span elite-span--dot">.</span></h1>
 <!-- /wp:elite/heading -->
 
 <!-- wp:elite/paragraph {"textStyle":"lead","className":"elite-paragraph--speed-lead"} -->

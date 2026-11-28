@@ -117,7 +117,7 @@ $wp_elite_figure = static function ( string $number, string $text, string $sourc
 <!-- wp:elite/row {"className":"elite-row--speed-figures"} -->
 <div class="elite-row row elite-row--speed-figures">
 <?php
-$wp_elite_figure( __( '3.5 GB', 'wp-elite' ), __( 'less to send for every 10,000 first visits to the home page: 347 KB a visit (698 KB against 351 KB), before any caching.', 'wp-elite' ) );
+$wp_elite_figure( __( '3.6 GB', 'wp-elite' ), __( 'less to send for every 10,000 first visits to the home page: 361 KB a visit (724 KB against 363 KB), before any caching.', 'wp-elite' ) );
 echo "\n";
 $wp_elite_figure( __( '100 vs 88', 'wp-elite' ), __( 'Accessibility score on the home page. The European Accessibility Act has applied to many businesses selling to EU consumers since 28 June 2025.', 'wp-elite' ) );
 echo "\n";

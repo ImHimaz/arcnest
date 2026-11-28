@@ -118,15 +118,15 @@ $wp_elite_button(
 
 <!-- wp:list {"className":"core-list--hero-metrics"} -->
 <ul class="wp-block-list core-list--hero-metrics"><!-- wp:list-item -->
-<li><?php esc_html_e( 'Largest paint', 'wp-elite' ); ?> <strong>1.2 s</strong></li>
+<li><?php esc_html_e( 'Largest paint', 'wp-elite' ); ?> <strong>1.5 s</strong></li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li><?php esc_html_e( 'Blocking time', 'wp-elite' ); ?> <strong>95 ms</strong></li>
+<li><?php esc_html_e( 'Blocking time', 'wp-elite' ); ?> <strong>0 ms</strong></li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li><?php esc_html_e( 'Layout shift', 'wp-elite' ); ?> <strong>0.01</strong></li>
+<li><?php esc_html_e( 'Layout shift', 'wp-elite' ); ?> <strong>0</strong></li>
 <!-- /wp:list-item --></ul>
 <!-- /wp:list --></div></div>
 <!-- /wp:elite/div -->
@@ -143,7 +143,7 @@ $wp_elite_button(
 
 <!-- wp:elite/div {"className":"elite-div--hero-score"} -->
 <div class="elite-div elite-div--hero-score"><div class="div-inner"><!-- wp:elite/paragraph {"className":"elite-paragraph--hero-score-number"} -->
-<p class="elite-paragraph elite-paragraph--hero-score-number">96</p>
+<p class="elite-paragraph elite-paragraph--hero-score-number">97</p>
 <!-- /wp:elite/paragraph -->
 
 <!-- wp:elite/div -->

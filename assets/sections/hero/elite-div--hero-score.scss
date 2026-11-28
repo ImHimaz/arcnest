@@ -24,7 +24,8 @@
 		align-items: center;
 	}
 
-	// The score in a ring (96 of 100 drawn in lime).
+	// The score in a ring (97 of 100 drawn in lime: Hearthline's mobile
+	// PageSpeed, median of 5 runs, 27 Nov 2026; match the hero's number).
 	.elite-paragraph--hero-score-number {
 		position: relative;
 		display: grid;
@@ -34,7 +35,7 @@
 		height: 68px;
 		margin: 0;
 		border-radius: 50%;
-		background: conic-gradient(var(--wp--preset--color--accent-deep) 0 96%, var(--wp--preset--color--lilac) 96% 100%);
+		background: conic-gradient(var(--wp--preset--color--accent-deep) 0 97%, var(--wp--preset--color--lilac) 97% 100%);
 		color: var(--wp--preset--color--contrast);
 		isolation: isolate;
 

@@ -63,7 +63,7 @@ $wp_elite_psi   = static fn ( string $site ): string => 'https://pagespeed.web.d
 <!-- /wp:elite/heading -->
 
 <!-- wp:elite/paragraph {"textStyle":"lead","className":"elite-paragraph--speed-race-lead"} -->
-<p class="elite-paragraph elite-paragraph--speed-race-lead" style="font-family:var(--text-lead-font-family);font-size:var(--text-lead-font-size);font-weight:var(--text-lead-font-weight);line-height:var(--text-lead-line-height);letter-spacing:var(--text-lead-letter-spacing);text-transform:var(--text-lead-text-transform)"><?php esc_html_e( 'A first-time visitor opens each home page on a mid-range phone over 4G. In this recording, ours is on screen 0.8 s sooner (3.1 s against 3.9 s) and finishes loading 2.7 s sooner (5.3 s against 8.0 s).', 'wp-elite' ); ?></p>
+<p class="elite-paragraph elite-paragraph--speed-race-lead" style="font-family:var(--text-lead-font-family);font-size:var(--text-lead-font-size);font-weight:var(--text-lead-font-weight);line-height:var(--text-lead-line-height);letter-spacing:var(--text-lead-letter-spacing);text-transform:var(--text-lead-text-transform)"><?php esc_html_e( 'A first-time visitor opens each home page on a mid-range phone over 4G. In this recording, ours is on screen 0.9 s sooner (2.4 s against 3.3 s) and finishes loading 2.0 s sooner (4.5 s against 6.5 s).', 'wp-elite' ); ?></p>
 <!-- /wp:elite/paragraph -->
 
 <!-- wp:elite/paragraph {"className":"elite-paragraph--speed-race-note"} -->

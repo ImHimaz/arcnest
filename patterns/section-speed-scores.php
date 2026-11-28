@@ -69,7 +69,7 @@ $wp_elite_card = static function ( bool $good, string $title, string $tag, int $
 
 <!-- wp:elite/column {"size":{"mobile":{"width":12},"laptop":{"width":5,"offset":1}}} -->
 <div class="elite-column col-12 col-lg-5 offset-lg-1"><div class="column-inner"><!-- wp:elite/paragraph {"textStyle":"lead","className":"elite-paragraph--compare-lead"} -->
-<p class="elite-paragraph elite-paragraph--compare-lead" style="font-family:var(--text-lead-font-family);font-size:var(--text-lead-font-size);font-weight:var(--text-lead-font-weight);line-height:var(--text-lead-line-height);letter-spacing:var(--text-lead-letter-spacing);text-transform:var(--text-lead-text-transform)"><?php esc_html_e( 'Both home pages look the same and run the same plugins. Ours sends a phone half as much to download: 351 KB in 41 requests, against 698 KB in 89.', 'wp-elite' ); ?></p>
+<p class="elite-paragraph elite-paragraph--compare-lead" style="font-family:var(--text-lead-font-family);font-size:var(--text-lead-font-size);font-weight:var(--text-lead-font-weight);line-height:var(--text-lead-line-height);letter-spacing:var(--text-lead-letter-spacing);text-transform:var(--text-lead-text-transform)"><?php esc_html_e( 'Both home pages look the same and run the same plugins. Ours sends a phone half as much to download: 363 KB in 42 requests, against 724 KB in 90.', 'wp-elite' ); ?></p>
 <!-- /wp:elite/paragraph --></div></div>
 <!-- /wp:elite/column --></div>
 <!-- /wp:elite/row -->
@@ -81,13 +81,13 @@ $wp_elite_card(
 	false,
 	__( 'Elementor Pro', 'wp-elite' ),
 	__( 'Hello theme', 'wp-elite' ),
-	698,
+	724,
 	__( 'Downloaded by a phone on a first visit', 'wp-elite' ),
 	array(
-		array( __( 'Requests', 'wp-elite' ), '89' ),
-		array( __( 'JavaScript', 'wp-elite' ), '472 KB' ),
-		array( __( 'First content', 'wp-elite' ), '1.4 s' ),
-		array( __( 'PageSpeed score', 'wp-elite' ), '91' ),
+		array( __( 'Requests', 'wp-elite' ), '90' ),
+		array( __( 'JavaScript', 'wp-elite' ), '481 KB' ),
+		array( __( 'First content', 'wp-elite' ), '1.5 s' ),
+		array( __( 'PageSpeed score', 'wp-elite' ), '93' ),
 	)
 );
 echo "\n";
@@ -95,13 +95,13 @@ $wp_elite_card(
 	true,
 	__( 'Arcnest', 'wp-elite' ),
 	__( 'WP Elite + Elite Blocks', 'wp-elite' ),
-	351,
+	363,
 	__( 'Downloaded by a phone on a first visit', 'wp-elite' ),
 	array(
-		array( __( 'Requests', 'wp-elite' ), '41' ),
-		array( __( 'JavaScript', 'wp-elite' ), '223 KB' ),
+		array( __( 'Requests', 'wp-elite' ), '42' ),
+		array( __( 'JavaScript', 'wp-elite' ), '228 KB' ),
 		array( __( 'First content', 'wp-elite' ), '1.1 s' ),
-		array( __( 'PageSpeed score', 'wp-elite' ), '96' ),
+		array( __( 'PageSpeed score', 'wp-elite' ), '94' ),
 	)
 );
 ?>

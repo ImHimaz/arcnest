@@ -25,19 +25,19 @@ $wp_elite_sooner = static fn ( string $ours, string $theirs ): string => sprintf
 // group (styled as a heading row).
 $wp_elite_rows = array(
 	array( __( 'Mid-range phone (CPU 4× slower, 1.6 Mbps)', 'wp-elite' ), '', '', '' ),
-	array( __( 'First content shown', 'wp-elite' ), '3.0 s', '3.4 s', $wp_elite_sooner( '3.0 s', '3.4 s' ) ),
-	array( __( 'Main element shown', 'wp-elite' ), '3.0 s', '3.7 s', $wp_elite_sooner( '3.0 s', '3.7 s' ) ),
-	array( __( 'Fully loaded', 'wp-elite' ), '5.3 s', '7.6 s', $wp_elite_sooner( '5.3 s', '7.6 s' ) ),
+	array( __( 'First content shown', 'wp-elite' ), '2.5 s', '3.3 s', $wp_elite_sooner( '2.5 s', '3.3 s' ) ),
+	array( __( 'Main element shown', 'wp-elite' ), '2.6 s', '3.3 s', $wp_elite_sooner( '2.6 s', '3.3 s' ) ),
+	array( __( 'Fully loaded', 'wp-elite' ), '4.6 s', '6.7 s', $wp_elite_sooner( '4.6 s', '6.7 s' ) ),
 	array( __( 'Budget phone (CPU 6× slower, 0.75 Mbps)', 'wp-elite' ), '', '', '' ),
-	array( __( 'First content shown', 'wp-elite' ), '3.2 s', '3.6 s', $wp_elite_sooner( '3.2 s', '3.6 s' ) ),
-	array( __( 'Main element shown', 'wp-elite' ), '3.2 s', '4.1 s', $wp_elite_sooner( '3.2 s', '4.1 s' ) ),
-	array( __( 'Fully loaded', 'wp-elite' ), '7.1 s', '10.6 s', $wp_elite_sooner( '7.1 s', '10.6 s' ) ),
-	array( __( 'Main thread blocked while loading', 'wp-elite' ), '291 ms', '397 ms', __( '27% less', 'wp-elite' ) ),
+	array( __( 'First content shown', 'wp-elite' ), '3.2 s', '4.5 s', $wp_elite_sooner( '3.2 s', '4.5 s' ) ),
+	array( __( 'Main element shown', 'wp-elite' ), '3.2 s', '4.5 s', $wp_elite_sooner( '3.2 s', '4.5 s' ) ),
+	array( __( 'Fully loaded', 'wp-elite' ), '6.9 s', '11.5 s', $wp_elite_sooner( '6.9 s', '11.5 s' ) ),
+	array( __( 'Main thread blocked while loading', 'wp-elite' ), '343 ms', '468 ms', __( '27% less', 'wp-elite' ) ),
 	array( __( 'Taps on the budget phone (until the screen responds)', 'wp-elite' ), '', '', '' ),
 	array( __( 'Switch a tab', 'wp-elite' ), '32 ms', '80 ms', __( '2.5× quicker', 'wp-elite' ) ),
-	array( __( 'Open an FAQ answer', 'wp-elite' ), '40 ms', '56 ms', __( '16 ms quicker', 'wp-elite' ) ),
-	array( __( 'Open the menu', 'wp-elite' ), '64 ms', '64 ms', __( 'Even', 'wp-elite' ) ),
-	array( __( 'Close the menu', 'wp-elite' ), '48 ms', '32 ms', __( '16 ms slower', 'wp-elite' ) ),
+	array( __( 'Open an FAQ answer', 'wp-elite' ), '40 ms', '64 ms', __( '24 ms quicker', 'wp-elite' ) ),
+	array( __( 'Open the menu', 'wp-elite' ), '80 ms', '120 ms', __( '40 ms quicker', 'wp-elite' ) ),
+	array( __( 'Close the menu', 'wp-elite' ), '64 ms', '80 ms', __( '16 ms quicker', 'wp-elite' ) ),
 );
 
 // The rows as the Table block saves them (one line, no spaces between tags).
