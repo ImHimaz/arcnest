@@ -37,7 +37,8 @@ $wp_elite_figure( '0', __( 'page builders. WordPress’s own editor only', 'wp-e
 echo "\n";
 $wp_elite_figure( '$0', __( 'a year in licence fees to keep your site running', 'wp-elite' ) );
 echo "\n";
-$wp_elite_figure( '96', __( 'mobile PageSpeed score on our demo site', 'wp-elite' ) );
+// Hearthline's mobile PageSpeed, the same figure as the hero's score card.
+$wp_elite_figure( '97', __( 'mobile PageSpeed score on our demo site', 'wp-elite' ) );
 echo "\n";
 $wp_elite_figure( '100', __( 'accessibility score in our speed test', 'wp-elite' ) );
 ?>
