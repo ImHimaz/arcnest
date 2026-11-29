@@ -359,8 +359,9 @@ function head_split( string $eyebrow, string $title, string $lead = '' ): void {
  * The page's hero: crumbs, eyebrow, heading (part highlighted), lead, two
  * buttons, and a card beside it (rows with an icon or a short tag).
  *
- * @param array{crumb: string, eyebrow: string, title: string, highlight: string, lead: string, buttons: list<array{0: string, 1: string, 2: string, 3?: string}>, card: string, dark?: bool, top?: bool, rows: list<array{0: string, 1: string, 2: string, 3?: bool}>} $a Hero.
+ * @param array{crumb: string, eyebrow: string, title: string, highlight: string, lead: string, buttons: list<array{0: string, 1: string, 2: string, 3?: string}>, price?: array{0: string, 1: string}, card: string, dark?: bool, top?: bool, rows: list<array{0: string, 1: string, 2: string, 3?: bool}>} $a Hero.
  *        Buttons: text, link, class, icon. Rows: icon name (or tag text when 4th is true), title, line.
+ *        Price: the starting price (bold) and the line after it, under the buttons.
  *        Top: a top-level page (crumbs Home / This page).
  */
 function service_hero( array $a ): void {
@@ -391,6 +392,9 @@ function service_hero( array $a ): void {
 		button( $b[0], $b[1], $b[2], $b[3] ?? '' );
 	}
 	div_close();
+	if ( ! empty( $a['price'] ) ) {
+		para( '<strong>' . esc_html( $a['price'][0] ) . '</strong> ' . esc_html( $a['price'][1] ), 'elite-paragraph--service-price' );
+	}
 	col_close();
 	col_open(
 		array(
@@ -576,11 +580,11 @@ function standards( string $label, string $eyebrow, string $title, string $sub, 
  * Care plan tiers (no prices): a centred head, three cards (name, who it's
  * for, a checklist, a button; one featured) and a note.
  *
- * @param string                                                       $eyebrow Eyebrow.
- * @param string                                                       $title   Heading.
- * @param string                                                       $lead    Line.
- * @param list<array{0: string, 1: string, 2: list<string>, 3?: bool}> $plans   Name, for, items, featured.
- * @param string                                                       $note    Note under the cards.
+ * @param string                                                                   $eyebrow Eyebrow.
+ * @param string                                                                   $title   Heading.
+ * @param string                                                                   $lead    Line.
+ * @param list<array{0: string, 1: string, 2: list<string>, 3?: bool, 4?: string}> $plans   Name, for, items, featured, monthly price.
+ * @param string                                                                   $note    Note under the cards.
  */
 function plans( string $eyebrow, string $title, string $lead, array $plans, string $note ): void {
 	section_open( __( 'Plans', 'wp-elite' ), 'elite-section--service-plans', 'plans' );
@@ -597,6 +601,10 @@ function plans( string $eyebrow, string $title, string $lead, array $plans, stri
 			para( esc_html__( 'Most chosen', 'wp-elite' ), 'elite-paragraph--service-plan-flag' );
 		}
 		heading( 3, 'title-3', esc_html( $p[0] ) );
+		if ( ! empty( $p[4] ) ) {
+			/* translators: %s: monthly price, e.g. $149. */
+			para( sprintf( esc_html__( '%s a month', 'wp-elite' ), '<strong>' . esc_html( $p[4] ) . '</strong>' ), 'elite-paragraph--service-plan-price' );
+		}
 		para( esc_html( $p[1] ), 'elite-paragraph--service-plan-for' );
 		items( 'core-list--service-checks', array_map( 'esc_html', $p[2] ) );
 		/* translators: %s: plan name. */

@@ -75,6 +75,19 @@
 	color: var(--wp--preset--color--muted);
 }
 
+// The starting price under the buttons: the amount bold, the rest muted.
+.elite-paragraph--service-price {
+	margin: 20px 0 0;
+	color: var(--wp--preset--color--muted);
+
+	@include text-style("body-small");
+
+	strong {
+		color: var(--wp--preset--color--contrast);
+		font-weight: 800;
+	}
+}
+
 // The two buttons: side by side, full width on phones.
 .elite-div--service-actions > .div-inner {
 	display: flex;

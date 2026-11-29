@@ -23,6 +23,7 @@ P\service_hero(
 			array( __( 'Start a project', 'wp-elite' ), '/contact/?service=design-and-build', 'elite-button--secondary', 'arrow-right' ),
 			array( __( 'See our work', 'wp-elite' ), '#work', 'elite-button--outline' ),
 		),
+		'price'     => array( __( 'From $4,500', 'wp-elite' ), __( 'for up to 6 page templates. Fixed quote before we start.', 'wp-elite' ) ),
 		'card'      => __( 'What you get', 'wp-elite' ),
 		'rows'      => array(
 			array( 'message', __( 'A clear message in seconds', 'wp-elite' ), __( 'Visitors understand what you do and why you’re the right choice.', 'wp-elite' ) ),
@@ -91,6 +92,7 @@ P\standards(
 <?php
 P\faq(
 	array(
+		array( __( 'How much does a website cost?', 'wp-elite' ), __( 'From $4,500 for a site with up to six page templates. A template is a unique page layout, such as your home page or a service page; pages that reuse a layout don’t add to the price. Larger sites are priced by their number of templates, and you get a fixed quote before we start.', 'wp-elite' ) ),
 		array( __( 'Do you write the words for the site?', 'wp-elite' ), __( 'We plan the structure and key messages of each page with you, so the words and the design work together. Tell us at the start if you’d also like the full copy written, and we’ll include it in the plan.', 'wp-elite' ) ),
 		array( __( 'Can you work with our existing brand?', 'wp-elite' ), __( 'Yes. We design within your logo, colours and fonts. If your brand needs a refresh, we’ll tell you where and keep it consistent across the site.', 'wp-elite' ) ),
 		array( __( 'Where will our site be hosted?', 'wp-elite' ), __( 'On hosting in your name. We recommend a provider that suits your traffic and budget, set it up with you, and you keep full control.', 'wp-elite' ) ),

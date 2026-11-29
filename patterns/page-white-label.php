@@ -23,6 +23,7 @@ P\service_hero(
 			array( __( 'Partner with us', 'wp-elite' ), '/contact/?service=white-label', 'elite-button--secondary', 'arrow-right' ),
 			array( __( 'Book a 30-minute call', 'wp-elite' ), P\BOOKING_URL, 'elite-button--outline' ),
 		),
+		'price'     => array( __( 'From $2,200 per site', 'wp-elite' ), __( 'for up to 6 page templates. Fixed quote within two working days.', 'wp-elite' ) ),
 		'card'      => __( 'How partnering works', 'wp-elite' ),
 		'dark'      => true,
 		'rows'      => array(
@@ -99,6 +100,7 @@ P\section_close();
 
 P\faq(
 	array(
+		array( __( 'How much does a site build cost?', 'wp-elite' ), __( 'From $2,200 for a site with up to six page templates, built from your Figma. Larger builds are priced by their number of templates, and you get a fixed quote within two working days.', 'wp-elite' ) ),
 		array( __( 'Will our clients know we work with you?', 'wp-elite' ), __( 'No. We sign your NDA, work under your brand, and leave our name out of code, emails and handover material.', 'wp-elite' ) ),
 		array( __( 'Do you design too?', 'wp-elite' ), __( 'For white-label work we build from your designs. If you need design help on a project, ask us, and we’ll tell you honestly whether it’s a fit.', 'wp-elite' ) ),
 		array( __( 'Who owns the code?', 'wp-elite' ), __( 'You and your client do. Everything is handed over on launch, with no licences or lock-in.', 'wp-elite' ) ),

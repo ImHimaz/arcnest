@@ -1,5 +1,6 @@
 // Label: Plan
-// elite/div → Block Classes, under "Plans". One plan: the name, who it's for,
+// elite/div → Block Classes, under "Plans". One plan: the name, its monthly
+// price (Plan Price paragraph, the amount large), who it's for,
 // a checklist and a button at the foot. Add Plan Featured for the purple one
 // (with its "Most chosen" flag paragraph).
 @use "../../styles/abstracts" as *;
@@ -21,6 +22,21 @@
 
 	h3 {
 		margin: 0;
+	}
+
+	.elite-paragraph--service-plan-price {
+		margin: 12px 0 0;
+		color: var(--wp--preset--color--muted);
+
+		@include text-style("body-small");
+
+		strong {
+			margin-right: 2px;
+			color: var(--wp--preset--color--contrast);
+
+			@include text-style("title-3");
+			font-weight: 800;
+		}
 	}
 
 	.elite-paragraph--service-plan-for {
@@ -83,8 +99,13 @@
 		color: var(--wp--preset--color--base);
 	}
 
-	.elite-paragraph--service-plan-for {
+	.elite-paragraph--service-plan-for,
+	.elite-paragraph--service-plan-price {
 		color: rgb(255 255 255 / 0.7);
+	}
+
+	.elite-paragraph--service-plan-price strong {
+		color: var(--wp--preset--color--base);
 	}
 
 	.core-list--service-checks li::before {

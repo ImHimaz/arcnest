@@ -4,7 +4,7 @@
  * Slug: wp-elite/page-care-plans
  * Categories: wp-elite, featured
  * Keywords: service, care, maintenance, plans, support
- * Description: The Care plans service page: hero with what happens every month, what's covered (nine items), three plans (no prices), the "no lock-in" band, questions, other services and the closing call to action.
+ * Description: The Care plans service page: hero with what happens every month, what's covered (nine items), three plans with monthly prices, the "no lock-in" band, questions, other services and the closing call to action.
  * Post Types: page
  *
  * @package WpElite
@@ -23,6 +23,7 @@ P\service_hero(
 			array( __( 'Choose a plan', 'wp-elite' ), '#plans', 'elite-button--secondary', 'arrow-right' ),
 			array( __( 'Book a 30-minute call', 'wp-elite' ), P\BOOKING_URL, 'elite-button--outline' ),
 		),
+		'price'     => array( __( 'From $149 a month', 'wp-elite' ), __( 'with no long contract. Stop any time.', 'wp-elite' ) ),
 		'card'      => __( 'Every month', 'wp-elite' ),
 		'rows'      => array(
 			array( 'refresh', __( 'Updates, tested first', 'wp-elite' ), __( 'WordPress and plugins updated on a staging copy before your live site.', 'wp-elite' ) ),
@@ -52,23 +53,28 @@ P\included(
 P\plans(
 	__( 'Plans', 'wp-elite' ),
 	__( 'Pick the level of care your site needs', 'wp-elite' ),
-	__( 'Every plan is monthly, with no long contract. Tell us about your site and we’ll recommend one, with a fixed monthly quote.', 'wp-elite' ),
+	__( 'Every plan is monthly, with no long contract. Prices are for a typical business site; we’ll confirm yours after a quick check.', 'wp-elite' ),
 	array(
 		array(
 			__( 'Essential', 'wp-elite' ),
 			__( 'For brochure sites that change now and then.', 'wp-elite' ),
 			array( __( 'Tested monthly updates', 'wp-elite' ), __( 'Weekly off-site backups', 'wp-elite' ), __( 'Uptime and security monitoring', 'wp-elite' ), __( 'Monthly report', 'wp-elite' ) ),
+			false,
+			'$149',
 		),
 		array(
 			__( 'Growth', 'wp-elite' ),
 			__( 'For sites that bring in leads every week.', 'wp-elite' ),
 			array( __( 'Everything in Essential', 'wp-elite' ), __( 'Daily off-site backups', 'wp-elite' ), __( 'Monthly Core Web Vitals check and fixes', 'wp-elite' ), __( 'Content changes each month', 'wp-elite' ), __( 'Form checks', 'wp-elite' ) ),
 			true,
+			'$299',
 		),
 		array(
 			__( 'Priority', 'wp-elite' ),
 			__( 'For busy sites where downtime costs money.', 'wp-elite' ),
 			array( __( 'Everything in Growth', 'wp-elite' ), __( 'Weekly updates', 'wp-elite' ), __( 'More time for changes each month', 'wp-elite' ), __( 'Same-day response on working days', 'wp-elite' ) ),
+			false,
+			'$549',
 		),
 	),
 	__( 'Already have a WordPress site we didn’t build? We’ll check it first, then take it on.', 'wp-elite' )
