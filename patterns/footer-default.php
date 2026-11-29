@@ -72,7 +72,7 @@ $wp_elite_column(
 );
 $wp_elite_contact = array(
 	array( 'hello@arcnest.dev', 'mailto:hello@arcnest.dev' ),
-	array( 'LinkedIn', 'https://www.linkedin.com/in/imhimaz/', true ),
+	array( 'LinkedIn', 'https://www.linkedin.com/company/arcnest-dev/', true ),
 	array( __( 'Privacy', 'wp-elite' ), get_privacy_policy_url() ? get_privacy_policy_url() : home_url( '/privacy-policy/' ) ),
 );
 // Reopens the analytics consent card (inc/analytics.php), when it's on.
