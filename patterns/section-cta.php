@@ -42,7 +42,11 @@ echo "\n\n";
 $wp_elite_button(
 	array(
 		'text'      => __( 'Book a 30-minute call', 'wp-elite' ),
-		'link'      => array( 'url' => '/contact/?call=1' ),
+		'link'      => array(
+			'url'           => \WpElite\Patterns\BOOKING_URL,
+			'opensInNewTab' => true,
+		),
+		'iconEnd'   => 'arrow-up-right',
 		'className' => 'elite-button--ghost',
 	)
 );

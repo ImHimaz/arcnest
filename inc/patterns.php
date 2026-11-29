@@ -16,6 +16,13 @@ declare( strict_types = 1 );
 namespace WpElite\Patterns;
 
 /**
+ * The 30-minute call's booking page (Cal.com), behind every "Book a
+ * 30-minute call". A button linking here opens it in a new tab, with the
+ * up-right arrow of a link to another site.
+ */
+const BOOKING_URL = 'https://cal.com/himaz-hussain-qlzuev/30min';
+
+/**
  * Block attributes as JSON for a block comment.
  *
  * @param array<string, mixed> $attributes Attributes.
@@ -148,6 +155,10 @@ function title( string $text, string $style = 'title-2', string $css = '', strin
  * @param bool   $tab   Opens in a new tab.
  */
 function button( string $text, string $url, string $css, string $icon = '', bool $tab = false ): void {
+	if ( BOOKING_URL === $url ) {
+		$icon = 'arrow-up-right';
+		$tab  = true;
+	}
 	$link = array( 'url' => $url );
 	if ( $tab ) {
 		$link['opensInNewTab'] = true;

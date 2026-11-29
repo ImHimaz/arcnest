@@ -103,6 +103,6 @@ P\cta(
 	__( 'Tell us about your site or your idea. We reply within one working day.', 'wp-elite' ),
 	array(
 		array( __( 'Start a project', 'wp-elite' ), '/contact/', 'elite-button--primary' ),
-		array( __( 'Book a 30-minute call', 'wp-elite' ), '/contact/?call=1', 'elite-button--ghost' ),
+		array( __( 'Book a 30-minute call', 'wp-elite' ), P\BOOKING_URL, 'elite-button--ghost' ),
 	)
 );

@@ -107,6 +107,6 @@ P\cta(
 	__( 'Tell us about your business and what you need. You’ll get a clear plan and a fixed quote, with no obligation.', 'wp-elite' ),
 	array(
 		array( __( 'Start a project', 'wp-elite' ), '/contact/?service=design-and-build', 'elite-button--primary' ),
-		array( __( 'Book a 30-minute call', 'wp-elite' ), '/contact/?service=design-and-build&call=1', 'elite-button--ghost' ),
+		array( __( 'Book a 30-minute call', 'wp-elite' ), P\BOOKING_URL, 'elite-button--ghost' ),
 	)
 );

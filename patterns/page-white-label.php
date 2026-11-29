@@ -21,7 +21,7 @@ P\service_hero(
 		'lead'      => __( 'You design and own the client relationship. We turn your Figma into fast, pixel-perfect WordPress, under your brand and on your timeline. Your client never hears our name.', 'wp-elite' ),
 		'buttons'   => array(
 			array( __( 'Partner with us', 'wp-elite' ), '/contact/?service=white-label', 'elite-button--secondary', 'arrow-right' ),
-			array( __( 'Book a 30-minute call', 'wp-elite' ), '/contact/?service=white-label&call=1', 'elite-button--outline' ),
+			array( __( 'Book a 30-minute call', 'wp-elite' ), P\BOOKING_URL, 'elite-button--outline' ),
 		),
 		'card'      => __( 'How partnering works', 'wp-elite' ),
 		'dark'      => true,
@@ -82,7 +82,7 @@ P\title( __( 'Start with one small project', 'wp-elite' ) );
 P\para( esc_html__( 'A landing page or a few templates is the easiest way to see our quality, speed and communication before you trust us with a full site.', 'wp-elite' ), 'elite-paragraph--agency-lead', 'lead' );
 P\div_open( 'elite-div--agency-actions' );
 P\button( __( 'Send a brief', 'wp-elite' ), '/contact/?service=white-label', 'elite-button--primary', 'arrow-right' );
-P\button( __( 'Book a 30-minute call', 'wp-elite' ), '/contact/?service=white-label&call=1', 'elite-button--ghost' );
+P\button( __( 'Book a 30-minute call', 'wp-elite' ), P\BOOKING_URL, 'elite-button--ghost' );
 P\div_close();
 P\div_close();
 P\items(
@@ -115,6 +115,6 @@ P\cta(
 	__( 'Send us a brief or book a call. You’ll have a fixed quote within two working days.', 'wp-elite' ),
 	array(
 		array( __( 'Partner with us', 'wp-elite' ), '/contact/?service=white-label', 'elite-button--primary' ),
-		array( __( 'Book a 30-minute call', 'wp-elite' ), '/contact/?service=white-label&call=1', 'elite-button--ghost' ),
+		array( __( 'Book a 30-minute call', 'wp-elite' ), P\BOOKING_URL, 'elite-button--ghost' ),
 	)
 );

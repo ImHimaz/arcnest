@@ -112,6 +112,6 @@ P\cta(
 	__( 'Send us your site’s address. We’ll measure it and come back with a fixed scope and quote for the rebuild.', 'wp-elite' ),
 	array(
 		array( __( 'Plan my rebuild', 'wp-elite' ), '/contact/?service=rebuild', 'elite-button--primary' ),
-		array( __( 'Book a 30-minute call', 'wp-elite' ), '/contact/?service=rebuild&call=1', 'elite-button--ghost' ),
+		array( __( 'Book a 30-minute call', 'wp-elite' ), P\BOOKING_URL, 'elite-button--ghost' ),
 	)
 );

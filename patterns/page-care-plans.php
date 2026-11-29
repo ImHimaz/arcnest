@@ -21,7 +21,7 @@ P\service_hero(
 		'lead'      => __( 'Monthly care from the people who build WordPress sites: updates, backups, monitoring and small changes, handled for you. No lock-in: stop any time, and your site keeps working.', 'wp-elite' ),
 		'buttons'   => array(
 			array( __( 'Choose a plan', 'wp-elite' ), '#plans', 'elite-button--secondary', 'arrow-right' ),
-			array( __( 'Book a 30-minute call', 'wp-elite' ), '/contact/?service=care-plans&call=1', 'elite-button--outline' ),
+			array( __( 'Book a 30-minute call', 'wp-elite' ), P\BOOKING_URL, 'elite-button--outline' ),
 		),
 		'card'      => __( 'Every month', 'wp-elite' ),
 		'rows'      => array(
@@ -105,6 +105,6 @@ P\cta(
 	__( 'Tell us about your site. We’ll check it and recommend the right plan, with a fixed monthly quote.', 'wp-elite' ),
 	array(
 		array( __( 'Get a care plan', 'wp-elite' ), '/contact/?service=care-plans', 'elite-button--primary' ),
-		array( __( 'Book a 30-minute call', 'wp-elite' ), '/contact/?service=care-plans&call=1', 'elite-button--ghost' ),
+		array( __( 'Book a 30-minute call', 'wp-elite' ), P\BOOKING_URL, 'elite-button--ghost' ),
 	)
 );

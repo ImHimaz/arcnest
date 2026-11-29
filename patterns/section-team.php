@@ -88,8 +88,11 @@ $wp_elite_fact( __( '1 contact', 'wp-elite' ), __( 'from first call to launch', 
 echo '<!-- wp:elite/button ' . wp_json_encode(
 	array(
 		'text'      => __( 'Book a 30-minute call', 'wp-elite' ),
-		'link'      => array( 'url' => '/contact/?call=1' ),
-		'iconEnd'   => 'arrow-right',
+		'link'      => array(
+			'url'           => \WpElite\Patterns\BOOKING_URL,
+			'opensInNewTab' => true,
+		),
+		'iconEnd'   => 'arrow-up-right',
 		'className' => 'elite-button--secondary',
 	),
 	JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP
