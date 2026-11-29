@@ -263,7 +263,7 @@
 	"layout": {
 		"footer": {
 			"modifiers": {},
-			"script": false
+			"script": true
 		},
 		"header": {
 			"modifiers": {},

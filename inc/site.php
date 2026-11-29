@@ -38,6 +38,9 @@ add_filter( 'wp_elite_preload_fonts', __NAMESPACE__ . '\\preload_body_font' );
 // "Check your site": the PageSpeed route behind the home page's form.
 require_once __DIR__ . '/site-check.php';
 
+// Google Analytics 4, after consent (off until its Measurement ID is saved).
+require_once __DIR__ . '/analytics.php';
+
 /**
  * Don't advertise the WordPress version: no generator tag, and core files'
  * `?ver=` (the WordPress version) becomes a short hash of it, which still

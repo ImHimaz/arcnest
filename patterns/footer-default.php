@@ -70,14 +70,16 @@ $wp_elite_column(
 		array( __( 'Contact', 'wp-elite' ), home_url( '/contact/' ) ),
 	)
 );
-$wp_elite_column(
-	__( 'Contact', 'wp-elite' ),
-	array(
-		array( 'hello@arcnest.dev', 'mailto:hello@arcnest.dev' ),
-		array( 'LinkedIn', 'https://www.linkedin.com/in/imhimaz/', true ),
-		array( __( 'Privacy', 'wp-elite' ), get_privacy_policy_url() ? get_privacy_policy_url() : home_url( '/privacy-policy/' ) ),
-	)
+$wp_elite_contact = array(
+	array( 'hello@arcnest.dev', 'mailto:hello@arcnest.dev' ),
+	array( 'LinkedIn', 'https://www.linkedin.com/in/imhimaz/', true ),
+	array( __( 'Privacy', 'wp-elite' ), get_privacy_policy_url() ? get_privacy_policy_url() : home_url( '/privacy-policy/' ) ),
 );
+// Reopens the analytics consent card (inc/analytics.php), when it's on.
+if ( function_exists( 'WpElite\\Site\\Analytics\\enabled' ) && \WpElite\Site\Analytics\enabled() ) {
+	$wp_elite_contact[] = array( __( 'Cookie settings', 'wp-elite' ), '#cookie-settings' );
+}
+$wp_elite_column( __( 'Contact', 'wp-elite' ), $wp_elite_contact );
 ?>
 </div>
 <!-- /wp:group -->

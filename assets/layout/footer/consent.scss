@@ -1,0 +1,134 @@
+// The analytics consent card (inc/analytics.php, behaviour in view.js),
+// shown after the page has loaded: a white card along the bottom on phones;
+// from tablets a slim bar (words left, buttons right), low enough to leave
+// the hero's buttons clear. "Accept" and "No thanks" are
+// the same size, so saying no is as easy as saying yes.
+@use "../../styles/abstracts" as *;
+
+.site-consent {
+	position: fixed;
+	right: 12px;
+	bottom: 12px;
+	left: 12px;
+	z-index: 100;
+	box-sizing: border-box;
+	padding: 20px;
+	border: 1px solid var(--wp--preset--color--line);
+	border-radius: 16px;
+	background: var(--wp--preset--color--base);
+	box-shadow: 0 24px 60px -24px rgb(38 6 47 / 0.45);
+	color: var(--wp--preset--color--text);
+
+	@include media-breakpoint-up(md) {
+		right: 20px;
+		bottom: 16px;
+		left: 20px;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		column-gap: 32px;
+		align-items: center;
+		max-width: 1240px;
+		margin: 0 auto;
+		padding: 14px 16px 14px 24px;
+	}
+
+	&[hidden] {
+		display: none;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		animation: site-consent-in 0.35s $ease both;
+	}
+
+	// The menu overlay covers it while open.
+	.has-modal-open & {
+		display: none;
+	}
+}
+
+.site-consent__title {
+	margin: 0 0 6px;
+
+	@include media-breakpoint-up(md) {
+		grid-column: 1;
+		margin-bottom: 2px;
+	}
+
+	color: var(--wp--preset--color--contrast);
+
+	@include text-style("body");
+	font-weight: 700;
+}
+
+.site-consent__text {
+	margin: 0;
+
+	@include text-style("small");
+
+	a {
+		color: var(--wp--preset--color--primary);
+		font-weight: 600;
+	}
+}
+
+.site-consent__text {
+
+	@include media-breakpoint-up(md) {
+		grid-column: 1;
+	}
+}
+
+.site-consent__actions {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 10px;
+	margin-top: 16px;
+
+	@include media-breakpoint-up(md) {
+		grid-row: 1 / span 2;
+		grid-column: 2;
+		grid-template-columns: repeat(2, 130px);
+		margin-top: 0;
+	}
+}
+
+.site-consent__button {
+	min-height: 44px;
+	padding: 0 16px;
+	border: 2px solid var(--wp--preset--color--primary);
+	border-radius: 10px;
+	background: transparent;
+	color: var(--wp--preset--color--primary);
+
+	@include text-style("button");
+	cursor: pointer;
+	transition:
+		background-color $duration-fast $ease,
+		color $duration-fast $ease;
+
+	&:hover {
+		background: var(--wp--preset--color--lilac);
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--wp--preset--color--primary);
+		outline-offset: 2px;
+	}
+}
+
+.site-consent__button--accept {
+	background: var(--wp--preset--color--primary);
+	color: var(--wp--preset--color--base);
+
+	&:hover {
+		background: var(--wp--preset--color--primary-800);
+	}
+}
+
+@keyframes site-consent-in {
+
+	from {
+		opacity: 0;
+		transform: translateY(12px);
+	}
+}
