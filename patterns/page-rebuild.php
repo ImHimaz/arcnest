@@ -97,7 +97,7 @@ P\section_open( __( 'Before and after', 'wp-elite' ), 'elite-section--service-co
 <?php
 P\faq(
 	array(
-		array( __( 'How much does a rebuild cost?', 'wp-elite' ), __( 'From $3,500 for a site with up to six page templates. A template is a unique page layout; pages that reuse a layout don’t add to the price. Larger sites are priced by their number of templates. We measure your site first and send a fixed quote.', 'wp-elite' ) ),
+		array( __( 'How much does a rebuild cost?', 'wp-elite' ), __( 'From $3,500 for a site with up to six page templates. A template is a unique page layout; pages that reuse one aren’t templates. The price includes moving up to 50 posts and 20 pages. Larger sites are priced by their number of templates, with extra pages priced per page, all in one fixed quote after we measure your site.', 'wp-elite' ) ),
 		array( __( 'Will my site look the same?', 'wp-elite' ), __( 'Yes. We match your current design closely. If there are things you’ve wanted to improve, we can do that at the same time; it’s your choice, agreed before we start.', 'wp-elite' ) ),
 		array( __( 'Will we lose our Google rankings?', 'wp-elite' ), __( 'We keep your addresses, page titles and descriptions, and add redirects wherever anything moves. A faster site usually helps rankings rather than hurting them.', 'wp-elite' ) ),
 		array( __( 'Will the site go offline?', 'wp-elite' ), __( 'No. We build on a staging address and switch over in minutes, at a quiet time for your business.', 'wp-elite' ) ),
