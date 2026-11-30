@@ -2,8 +2,8 @@
 // elite/section → Block Classes. This class loads the folder.
 // An article's top (pattern "Article" in Patterns): on the light surface,
 // in a column as wide as the text below, the crumbs (Home / Blog / topic),
-// the topic, the title, and the byline: photo, name, the date it was last
-// updated and the reading time.
+// the topic, the title, and the byline: photo, name, the date it was
+// published (or last updated) and the reading time.
 @use "../../styles/abstracts" as *;
 
 .elite-section--article-hero {
@@ -132,8 +132,15 @@
 		margin: 0;
 	}
 
-	.wp-block-post-date::before {
+	// Two Post Date blocks: the date last updated (shown only once the post
+	// has been edited after publishing), then the date published, which
+	// shows when there is no update.
+	.wp-block-post-date__modified-date::before {
 		content: "Updated ";
+	}
+
+	.wp-block-post-date__modified-date + .wp-block-post-date {
+		display: none;
 	}
 
 	> * + *::before {
