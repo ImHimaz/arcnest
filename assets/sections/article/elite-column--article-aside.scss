@@ -12,10 +12,12 @@
 	@include media-breakpoint-up(lg) {
 		order: 0;
 
-		// Its own height (Elite columns fill theirs), so it can stick.
+		// Its own height (Elite columns fill theirs), so it can stick: 28px
+		// below the sticky header (76px, layout/header), which sits under the
+		// admin bar when logged in.
 		> .column-inner {
 			position: sticky;
-			top: 104px;
+			top: calc(104px + var(--wp-admin--admin-bar--height, 0px));
 			height: auto;
 		}
 	}

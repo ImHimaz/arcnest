@@ -50,6 +50,31 @@ function article_start( string $content, \WP_Post $post ): string {
 add_filter( 'default_content', __NAMESPACE__ . '\\article_start', 10, 2 );
 
 /**
+ * Posts live at /blog/slug/ (Settings → Permalinks). A post's address from
+ * before that, /slug/, would be read as a page and not found: send it to
+ * the post, permanently. (No rewrite rule matches it, so the path is read.)
+ */
+function old_post_url(): void {
+	global $wp;
+	$slug = (string) $wp->request;
+	if ( ! is_404() || '' === $slug || str_contains( $slug, '/' ) ) {
+		return;
+	}
+	$posts = get_posts(
+		array(
+			'name'        => $slug,
+			'post_type'   => 'post',
+			'numberposts' => 1,
+		)
+	);
+	if ( $posts ) {
+		wp_safe_redirect( get_permalink( $posts[0] ), 301 );
+		exit;
+	}
+}
+add_action( 'template_redirect', __NAMESPACE__ . '\\old_post_url' );
+
+/**
  * Register the two fields (in the REST API too, for the editor).
  */
 function register_meta(): void {
