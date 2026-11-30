@@ -644,9 +644,11 @@ function related( string $current, string $eyebrow = '' ): void {
 
 /**
  * Questions: the home page's FAQ section (its classes and styles) with this
- * page's questions; the first is open.
+ * page's questions; the first is open. An answer can end with a link (e.g.
+ * to the article that goes into it): its words before the link, the link
+ * text and its address.
  *
- * @param list<array{0: string, 1: string}> $questions Question, answer.
+ * @param list<array{0: string, 1: string, 2?: array{0: string, 1: string, 2: string}}> $questions Question, answer, optional link.
  */
 function faq( array $questions ): void {
 	section_open( __( 'FAQ', 'wp-elite' ), 'elite-section--faq', 'faq' );
@@ -674,7 +676,8 @@ function faq( array $questions ): void {
 	echo '<!-- wp:elite/accordion {"start":"first","indicator":"plus","faqSchema":true,"className":"elite-accordion--faq-list"} -->' . "\n";
 	foreach ( $questions as $q ) {
 		echo '<!-- wp:elite/accordion-item ' . json( array( 'title' => $q[0] ) ) . " -->\n<!-- wp:elite/accordion-body -->\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON for a block comment.
-		para( esc_html( $q[1] ) );
+		$link = isset( $q[2] ) ? ' ' . esc_html( $q[2][0] ) . ' <a href="' . esc_url( home_url( $q[2][2] ) ) . '">' . esc_html( $q[2][1] ) . '</a>.' : '';
+		para( esc_html( $q[1] ) . $link );
 		echo "<!-- /wp:elite/accordion-body -->\n<!-- /wp:elite/accordion-item -->\n";
 	}
 	echo '<!-- /wp:elite/accordion -->';
