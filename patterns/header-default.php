@@ -4,7 +4,7 @@
  * Slug: wp-elite/header-default
  * Categories: header
  * Block Types: core/template-part/header
- * Description: A white sticky bar: the logo (purple, Settings → Site logo), the menu (Services, Work, Speed test, About, Contact) and "Start a project"; the header template part's content. Below the laptop width the menu opens from a button, with the logo at its top and "Start a project" under the links (both only in the open menu).
+ * Description: A white sticky bar: the logo (purple, Settings → Site logo), the menu (Services, Work, Speed test, Blog, About, Contact) and "Start a project"; the header template part's content. Below the laptop width the menu opens from a button, with the logo at its top and "Start a project" under the links (both only in the open menu).
  *
  * @package WpElite
  */
@@ -40,6 +40,7 @@ $wp_elite_link = static function ( string $label, string $path ): void {
 $wp_elite_link( __( 'Services', 'wp-elite' ), '/#services' );
 $wp_elite_link( __( 'Work', 'wp-elite' ), '/#work' );
 $wp_elite_link( __( 'Speed test', 'wp-elite' ), '/speed-test/' );
+$wp_elite_link( __( 'Blog', 'wp-elite' ), '/blog/' );
 $wp_elite_link( __( 'About', 'wp-elite' ), '/about/' );
 $wp_elite_link( __( 'Contact', 'wp-elite' ), '/contact/' );
 ?>
