@@ -1,0 +1,55 @@
+// Label: Blog
+// elite/section → Block Classes. This class loads the folder.
+// The blog page's list (page "Blog"): the topic pills and search (Blog
+// Filters), the articles (Elite Posts with Blog) and "Show more articles"
+// (Elite Pager).
+@use "../../styles/abstracts" as *;
+
+.elite-section--blog {
+
+	> .section-inner {
+		padding: 32px 0 72px;
+
+		@include media-breakpoint-up(lg) {
+			padding: 40px 0 112px;
+		}
+	}
+
+	// "Show more articles": an outlined button under the grid. Elite hides
+	// the pager (`hidden`) when there's no next page: keep it hidden.
+	.elite-pager:not([hidden]) {
+		display: flex;
+		justify-content: center;
+		margin-top: 40px;
+	}
+
+	.elite-pager__more {
+		display: inline-flex;
+		align-items: center;
+		min-height: 52px;
+		padding: 0 28px;
+		border: 2px solid var(--wp--preset--color--line);
+		border-radius: 10px;
+		background: var(--wp--preset--color--base);
+		color: var(--wp--preset--color--contrast);
+
+		@include text-style("button");
+
+		&:hover {
+			border-color: var(--wp--preset--color--primary);
+		}
+	}
+
+	// "Keep reading" over related posts (under an article).
+	.elite-posts--blog > h2 {
+		margin: 0 0 4px;
+		color: var(--wp--preset--color--contrast);
+	}
+
+	.elite-posts__empty {
+		margin: 0;
+		padding: 48px 0;
+		color: var(--wp--preset--color--muted);
+		text-align: center;
+	}
+}

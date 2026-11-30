@@ -1,0 +1,60 @@
+// Label: Blog Hero
+// elite/section → Block Classes. This class loads the folder.
+// The blog page's top (page "Blog"): on the light surface, the crumbs,
+// eyebrow, heading and a line, with "Start here" beside them from laptops
+// (Elite Posts with Start Here, under them on phones).
+@use "../../styles/abstracts" as *;
+
+.elite-section--blog-hero {
+	border-bottom: 1px solid var(--wp--preset--color--line);
+	background: var(--wp--preset--color--surface);
+
+	> .section-inner {
+		padding: 40px 0 48px;
+
+		@include media-breakpoint-up(lg) {
+			padding: 64px 0;
+		}
+	}
+
+	h1 {
+		margin: 0 0 14px;
+		color: var(--wp--preset--color--contrast);
+	}
+}
+
+.elite-row--blog-hero {
+	row-gap: 32px;
+
+	@include media-breakpoint-up(lg) {
+		align-items: center;
+	}
+}
+
+.elite-paragraph--blog-crumbs {
+	margin: 0 0 18px;
+	color: var(--wp--preset--color--muted);
+
+	@include text-style("small");
+	font-weight: 600;
+
+	a {
+		color: inherit;
+		text-decoration: none;
+
+		&:hover {
+			color: var(--wp--preset--color--primary);
+		}
+	}
+
+	.elite-span--crumb {
+		margin: 0 6px;
+		color: var(--wp--preset--color--lilac-mid);
+	}
+}
+
+.elite-paragraph--blog-lead {
+	max-width: 560px;
+	margin: 0;
+	color: var(--wp--preset--color--muted);
+}

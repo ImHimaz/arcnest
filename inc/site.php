@@ -41,6 +41,9 @@ require_once __DIR__ . '/site-check.php';
 // Google Analytics 4, after consent (off until its Measurement ID is saved).
 require_once __DIR__ . '/analytics.php';
 
+// The blog's card covers, the "Card cover" box and the first page's layout.
+require_once __DIR__ . '/blog.php';
+
 /**
  * Don't advertise the WordPress version: no generator tag, and core files'
  * `?ver=` (the WordPress version) becomes a short hash of it, which still

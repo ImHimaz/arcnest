@@ -301,6 +301,82 @@
 			"script": false,
 			"trigger": "elite-section--agencies"
 		},
+		"article": {
+			"modifiers": {
+				"elite/column": [
+					{
+						"value": "elite-column--article-aside",
+						"label": "Article › Article Aside"
+					},
+					{
+						"value": "elite-column--article-body",
+						"label": "Article › Article Body"
+					}
+				],
+				"elite/section": [
+					{
+						"value": "elite-section--article",
+						"label": "Article"
+					}
+				]
+			},
+			"script": false,
+			"trigger": "elite-section--article"
+		},
+		"article-hero": {
+			"modifiers": {
+				"elite/section": [
+					{
+						"value": "elite-section--article-hero",
+						"label": "Article Hero"
+					}
+				]
+			},
+			"script": false,
+			"trigger": "elite-section--article-hero"
+		},
+		"blog": {
+			"modifiers": {
+				"elite/div": [
+					{
+						"value": "elite-div--blog-filters",
+						"label": "Blog › Blog Filters"
+					}
+				],
+				"elite/posts": [
+					{
+						"value": "elite-posts--blog",
+						"label": "Blog › Blog"
+					}
+				],
+				"elite/section": [
+					{
+						"value": "elite-section--blog",
+						"label": "Blog"
+					}
+				]
+			},
+			"script": true,
+			"trigger": "elite-section--blog"
+		},
+		"blog-hero": {
+			"modifiers": {
+				"elite/posts": [
+					{
+						"value": "elite-posts--start-here",
+						"label": "Blog Hero › Start Here"
+					}
+				],
+				"elite/section": [
+					{
+						"value": "elite-section--blog-hero",
+						"label": "Blog Hero"
+					}
+				]
+			},
+			"script": false,
+			"trigger": "elite-section--blog-hero"
+		},
 		"case-results": {
 			"modifiers": {
 				"core/table": [

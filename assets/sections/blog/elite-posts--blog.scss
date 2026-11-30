@@ -1,0 +1,415 @@
+// Label: Blog
+// elite/posts → Block Classes, under "Blog". The articles: one across on
+// phones, two on tablets, three from laptops. Each card (Elite Post with
+// Blog Card) has a cover: its featured image, or a block of colour with the
+// post's cover figure (inc/blog.php), the colours taking turns. On the
+// first page, unfiltered (`is-front`, inc/blog.php), the newest article is
+// the large card, and the free site check (`blog-check-item`) sits in the grid.
+@use "../../styles/abstracts" as *;
+
+.elite-posts--blog {
+
+	.elite-post-template {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 24px;
+		margin: 0;
+
+		@include media-breakpoint-up(md) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		@include media-breakpoint-up(lg) {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+
+		> .elite-post-template__item,
+		> .blog-check-item {
+			display: flex;
+			flex-direction: column;
+			width: auto;
+			max-width: none;
+			margin: 0;
+			padding: 0;
+		}
+	}
+
+	// The check card fills what the last row leaves (inc/blog.php sets
+	// is-md-N and is-lg-N); dense placement lets a later card fill a gap
+	// that a wide check card leaves before it.
+	&.is-front .elite-post-template {
+
+		@include media-breakpoint-up(md) {
+			grid-auto-flow: row dense;
+		}
+	}
+
+	.blog-check-item.is-md-2 {
+
+		@include media-breakpoint-up(md) {
+			grid-column: 1 / -1;
+		}
+	}
+
+	.blog-check-item {
+
+		@include media-breakpoint-up(lg) {
+
+			&.is-lg-1 {
+				grid-column: auto;
+			}
+
+			&.is-lg-2 {
+				grid-column: span 2;
+			}
+
+			&.is-lg-3 {
+				grid-column: 1 / -1;
+			}
+		}
+	}
+
+	// The cover colours, in turn (the check card isn't counted).
+	.elite-post-template__item:nth-child(4n + 1 of .elite-post-template__item) .blog-cover {
+		--cover-bg: var(--wp--preset--color--primary-900);
+		--cover-figure: var(--wp--preset--color--accent);
+		--cover-line: var(--wp--preset--color--base);
+	}
+
+	.elite-post-template__item:nth-child(4n + 2 of .elite-post-template__item) .blog-cover {
+		--cover-bg: var(--wp--preset--color--accent);
+		--cover-figure: var(--wp--preset--color--primary-900);
+		--cover-line: var(--wp--preset--color--primary-900);
+	}
+
+	.elite-post-template__item:nth-child(4n + 3 of .elite-post-template__item) .blog-cover {
+		--cover-bg: var(--wp--preset--color--lilac);
+		--cover-figure: var(--wp--preset--color--primary);
+		--cover-line: var(--wp--preset--color--primary);
+	}
+
+	.elite-post-template__item:nth-child(4n of .elite-post-template__item) .blog-cover {
+		--cover-bg: var(--wp--preset--color--primary);
+		--cover-figure: var(--wp--preset--color--accent);
+		--cover-line: var(--wp--preset--color--base);
+	}
+
+	// The large first card, from laptops.
+	&.is-front .is-item-1 {
+
+		@include media-breakpoint-up(lg) {
+			grid-column: span 2;
+
+			.elite-post__inner {
+				display: grid;
+				grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+				gap: 28px;
+				align-items: stretch;
+			}
+
+			// The cover fills the card's height (stretched by the grid; the
+			// block's own 16:9 gives way to it).
+			.elite-post--blog {
+				padding: 12px;
+			}
+
+			.wp-block-post-featured-image {
+				margin: 0;
+			}
+
+			.blog-cover,
+			.wp-block-post-featured-image img {
+				aspect-ratio: auto;
+				height: 100%;
+				min-height: 300px;
+			}
+
+			.elite-div--blog-card-body {
+				align-self: center;
+				padding: 12px 10px;
+			}
+
+			.blog-cover__figure {
+
+				@include text-style("display-2");
+			}
+
+			.wp-block-post-title {
+
+				@include text-style("title-3");
+			}
+
+			.wp-block-post-author-name {
+				display: block;
+
+				+ .wp-block-post-date::before {
+					content: "·";
+					margin-right: 8px;
+				}
+			}
+		}
+	}
+}
+
+.elite-post--blog {
+	height: 100%;
+	padding: 12px 12px 20px;
+	border: 1px solid var(--wp--preset--color--line);
+	border-radius: 20px;
+	background: var(--wp--preset--color--base);
+	transition:
+		border-color $duration-fast $ease,
+		box-shadow $duration-fast $ease,
+		transform $duration-fast $ease;
+
+	.elite-post__inner {
+		--elite-post-gap: 16px;
+	}
+
+	.wp-block-post-featured-image img {
+		aspect-ratio: 16 / 9;
+		border-radius: 14px;
+		object-fit: cover;
+	}
+
+	&:hover {
+		border-color: var(--wp--preset--color--lilac-mid);
+		box-shadow: 0 28px 50px -30px rgb(38 6 47 / 0.4);
+		transform: translateY(-4px);
+	}
+
+	.wp-block-post-title {
+		margin: 0;
+		color: var(--wp--preset--color--contrast);
+
+		@include text-style("title-5");
+		text-wrap: balance;
+	}
+
+	.wp-block-post-excerpt {
+		margin: 0;
+		color: var(--wp--preset--color--muted);
+
+		@include text-style("body-small");
+
+		p {
+			margin: 0;
+		}
+	}
+}
+
+// A card without a featured image: its figure on a block of colour.
+.blog-cover {
+	position: relative;
+	box-sizing: border-box;
+	display: flex;
+	overflow: hidden;
+	flex-direction: column;
+	justify-content: flex-end;
+	aspect-ratio: 16 / 9;
+	padding: 20px 22px;
+	border-radius: 14px;
+	background: var(--cover-bg, var(--wp--preset--color--primary-900));
+
+	// A ring at the corner, in the figure's colour.
+	&::after {
+		content: "";
+		position: absolute;
+		right: -48px;
+		bottom: -64px;
+		width: 190px;
+		height: 190px;
+		border: 28px solid var(--cover-figure, var(--wp--preset--color--accent));
+		border-radius: 50%;
+		opacity: 0.1;
+	}
+}
+
+.blog-cover__figure {
+	color: var(--cover-figure, var(--wp--preset--color--accent));
+
+	@include text-style("display-3");
+
+	.is-long & {
+
+		@include text-style("title-3");
+	}
+}
+
+.blog-cover__line {
+	margin-top: 8px;
+	color: var(--cover-line, var(--wp--preset--color--base));
+	opacity: 0.85;
+
+	@include text-style("caption");
+	font-weight: 600;
+}
+
+.elite-div--blog-card-body {
+	flex: 1;
+	padding: 0 10px;
+
+	> .div-inner {
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+		height: 100%;
+	}
+
+	// The topic, above the title.
+	> .div-inner > .elite-post-field {
+		color: var(--wp--preset--color--primary);
+
+		@include text-style("eyebrow");
+		line-height: 1.4;
+	}
+}
+
+// Date · reading time, and a round arrow at the right (lime on hover).
+.elite-div--blog-card-meta {
+	margin-top: auto;
+	padding-top: 12px;
+
+	> .div-inner {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0 8px;
+		align-items: center;
+		min-height: 34px;
+		padding-right: 44px;
+		color: var(--wp--preset--color--muted);
+		position: relative;
+
+		@include text-style("caption");
+
+		> * {
+			margin: 0;
+		}
+
+		> .elite-post-reading-time::before {
+			content: "·";
+			margin-right: 8px;
+		}
+
+		&::after {
+			content: "";
+			position: absolute;
+			top: 50%;
+			right: 0;
+			width: 34px;
+			height: 34px;
+			border: 1px solid var(--wp--preset--color--line);
+			border-radius: 50%;
+			background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316101c' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14'/%3E%3Cpath d='m12 5 7 7-7 7'/%3E%3C/svg%3E") center / 15px no-repeat;
+			transform: translateY(-50%);
+			transition:
+				background-color $duration-fast $ease,
+				border-color $duration-fast $ease;
+		}
+	}
+
+	// The author shows on the large first card only.
+	.wp-block-post-author-name {
+		display: none;
+		color: var(--wp--preset--color--contrast);
+		font-weight: 700;
+	}
+
+	.elite-post--blog:hover & > .div-inner::after {
+		border-color: var(--wp--preset--color--accent);
+		background-color: var(--wp--preset--color--accent);
+	}
+}
+
+// The free site check in the grid (inc/blog.php).
+.blog-check {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	justify-content: space-between;
+	gap: 20px;
+	padding: 28px;
+	border-radius: 20px;
+	background: var(--wp--preset--color--primary);
+	color: var(--wp--preset--color--base);
+
+	&__eyebrow {
+		margin: 0;
+		color: var(--wp--preset--color--accent);
+
+		@include text-style("eyebrow");
+	}
+
+	&__title {
+		margin: 10px 0 8px;
+		color: var(--wp--preset--color--base);
+
+		@include text-style("title-4");
+	}
+
+	&__text {
+		margin: 0;
+		color: rgb(255 255 255 / 0.75);
+
+		@include text-style("body-small");
+	}
+
+	&__form {
+		display: grid;
+		gap: 10px;
+		align-content: end;
+
+		input {
+			min-height: 48px;
+			padding: 0 14px;
+			border: 0;
+			border-radius: 10px;
+			background: var(--wp--preset--color--base);
+			color: var(--wp--preset--color--contrast);
+
+			@include text-style("body");
+		}
+
+		button {
+			min-height: 48px;
+			border-radius: 10px;
+			background: var(--wp--preset--color--accent);
+			color: var(--wp--preset--color--primary-900);
+
+			@include text-style("button");
+		}
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.elite-post--blog {
+		transition: none;
+
+		&:hover {
+			transform: none;
+		}
+	}
+}
+
+// A wide check card: the words at the left, the form at the right.
+.blog-check-item.is-md-2 .blog-check {
+
+	@include media-breakpoint-between(md, lg) {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		gap: 32px;
+		align-items: center;
+	}
+}
+
+.blog-check-item:is(.is-lg-2, .is-lg-3) .blog-check {
+
+	@include media-breakpoint-up(lg) {
+		display: grid;
+		grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+		gap: 40px;
+		align-items: center;
+		padding: 36px 40px;
+	}
+}

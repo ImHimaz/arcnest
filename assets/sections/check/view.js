@@ -142,5 +142,16 @@ function setUp( box ) {
 }
 
 onReady( () => {
-	document.querySelectorAll( '.site-check' ).forEach( setUp );
+	const boxes = document.querySelectorAll( '.site-check' );
+	boxes.forEach( setUp );
+
+	// Sent from the blog's check card (inc/blog.php): /?check=site.com#check
+	// fills in the first box and runs the check.
+	const sent = new URLSearchParams( window.location.search ).get( 'check' );
+	const box = boxes[ 0 ];
+	if ( sent && box ) {
+		const input = box.querySelector( 'input[name="url"]' );
+		input.value = sent.slice( 0, 200 );
+		box.querySelector( '.site-check__form' ).requestSubmit();
+	}
 } );

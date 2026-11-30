@@ -1,0 +1,124 @@
+// Label: Article Aside
+// elite/column → Block Classes, under "Article". Beside the text from
+// laptops, staying in view as you read: "On this page" (Elite Table of
+// Contents, its links from the article's H2s) and a service card (Article
+// Service). On phones and tablets it comes before the text, with the
+// contents folded and no service card (the site check closes the article).
+@use "../../styles/abstracts" as *;
+
+.elite-column--article-aside {
+	order: -1;
+
+	@include media-breakpoint-up(lg) {
+		order: 0;
+
+		// Its own height (Elite columns fill theirs), so it can stick.
+		> .column-inner {
+			position: sticky;
+			top: 104px;
+			height: auto;
+		}
+	}
+
+	> .column-inner {
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+	}
+
+	.elite-toc {
+		padding: 8px 20px;
+		border: 1px solid var(--wp--preset--color--line);
+		border-radius: 16px;
+		background: var(--wp--preset--color--base);
+
+		@include media-breakpoint-up(lg) {
+			padding: 22px;
+		}
+	}
+
+	// Folded on phones: a 44px tap target.
+	.elite-toc__summary {
+		padding-block: 10px;
+		color: var(--wp--preset--color--contrast);
+		cursor: pointer;
+
+		@include text-style("body-small");
+		font-weight: 700;
+	}
+
+	.elite-paragraph--toc-title {
+		margin: 0 0 12px;
+		color: var(--wp--preset--color--primary);
+
+		@include text-style("eyebrow");
+	}
+
+	.elite-toc__list {
+		display: grid;
+		gap: 10px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.elite-toc__link {
+		display: block;
+		padding-left: 12px;
+		border-left: 2px solid var(--wp--preset--color--line);
+		color: var(--wp--preset--color--muted);
+		text-decoration: none;
+
+		@include text-style("small");
+		transition:
+			color $duration-fast $ease,
+			border-color $duration-fast $ease;
+
+		&:hover {
+			color: var(--wp--preset--color--contrast);
+		}
+
+		&.is-active,
+		&[aria-current="true"] {
+			border-color: var(--wp--preset--color--primary);
+			color: var(--wp--preset--color--primary);
+			font-weight: 700;
+		}
+	}
+}
+
+// A card for the service the article leads to (its words and link are
+// the article's own).
+.elite-div--article-service {
+	display: none;
+	padding: 22px;
+	border-radius: 16px;
+	background: var(--wp--preset--color--primary);
+	color: rgb(255 255 255 / 0.75);
+
+	@include media-breakpoint-up(lg) {
+		display: block;
+	}
+
+	> .div-inner > * {
+		margin: 0;
+	}
+
+	> .div-inner > .elite-paragraph:not(.elite-paragraph--article-service-title) {
+		margin: 6px 0 14px;
+
+		@include text-style("small");
+	}
+
+	.elite-button__link {
+		min-height: 40px;
+	}
+}
+
+.elite-paragraph--article-service-title {
+	color: var(--wp--preset--color--base);
+
+	@include text-style("body");
+	font-weight: 700;
+	line-height: 1.3;
+}

@@ -1,0 +1,143 @@
+// Label: Article Hero
+// elite/section → Block Classes. This class loads the folder.
+// An article's top (pattern "Article" in Patterns): on the light surface,
+// in a column as wide as the text below, the crumbs (Home / Blog / topic),
+// the topic, the title, and the byline: photo, name, the date it was last
+// updated and the reading time.
+@use "../../styles/abstracts" as *;
+
+.elite-section--article-hero {
+	border-bottom: 1px solid var(--wp--preset--color--line);
+	background: var(--wp--preset--color--surface);
+
+	> .section-inner {
+		padding: 40px 0 44px;
+
+		@include media-breakpoint-up(lg) {
+			padding: 64px 0 56px;
+		}
+	}
+
+	.wp-block-post-title {
+		margin: 0 0 22px;
+		color: var(--wp--preset--color--contrast);
+
+		@include text-style("title-2");
+		text-wrap: balance;
+	}
+}
+
+// As wide as the article's text column (Article: 8 of 12 from laptops).
+.elite-div--article-head {
+	max-width: 780px;
+
+	@include media-breakpoint-up(lg) {
+		max-width: calc((100% + var(--bs-gutter-x, 24px)) * 8 / 12 - var(--bs-gutter-x, 24px));
+	}
+}
+
+.elite-div--article-crumbs > .div-inner {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 6px;
+	margin-bottom: 18px;
+	color: var(--wp--preset--color--muted);
+
+	@include text-style("small");
+	font-weight: 600;
+
+	> * {
+		margin: 0;
+	}
+
+	a {
+		color: inherit;
+		text-decoration: none;
+
+		&:hover {
+			color: var(--wp--preset--color--primary);
+		}
+	}
+
+	.elite-span--crumb {
+		margin: 0 4px;
+		color: var(--wp--preset--color--lilac-mid);
+	}
+}
+
+// The topic (an Elite Post Field inside), as an eyebrow with the lime
+// square.
+.elite-div--article-topic > .div-inner {
+	display: flex;
+	gap: 10px;
+	align-items: center;
+	margin: 0 0 14px;
+	color: var(--wp--preset--color--primary);
+
+	@include text-style("eyebrow");
+
+	> * {
+		margin: 0;
+	}
+
+	&::before {
+		content: "";
+		flex: none;
+		width: 8px;
+		height: 8px;
+		border-radius: 2px;
+		background: var(--wp--preset--color--accent);
+		box-shadow: 0 0 0 3px rgb(215 223 35 / 0.25);
+	}
+}
+
+.elite-div--article-byline > .div-inner {
+	display: flex;
+	gap: 12px;
+	align-items: center;
+}
+
+.elite-image--byline {
+	flex: none;
+	width: 46px;
+	margin: 0;
+	overflow: hidden;
+	border-radius: 50%;
+
+	img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+}
+
+.elite-paragraph--article-author {
+	margin: 0;
+	color: var(--wp--preset--color--contrast);
+
+	@include text-style("body-small");
+	font-weight: 700;
+}
+
+.elite-div--article-dates > .div-inner {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 8px;
+	color: var(--wp--preset--color--muted);
+
+	@include text-style("small");
+
+	> * {
+		margin: 0;
+	}
+
+	.wp-block-post-date::before {
+		content: "Updated ";
+	}
+
+	> * + *::before {
+		content: "·";
+		margin-right: 8px;
+	}
+}

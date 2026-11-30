@@ -1,0 +1,25 @@
+// Label: Article
+// elite/section → Block Classes. This class loads the folder.
+// An article's text (pattern "Article" in Patterns): the text column
+// (Article Body) with the short answer first and the site check last, and
+// beside it from laptops the sticky "On this page" and a service card
+// (Article Aside). On phones "On this page" comes first, folded.
+@use "../../styles/abstracts" as *;
+
+.elite-section--article {
+	// Where "On this page" lands a heading: below the sticky header (Elite
+	// TOC's own setting, which its headings' scroll margin reads).
+	--elite-toc-offset: 100px; // the 76px header (layout/header) + 24px
+
+	> .section-inner {
+		padding: 32px 0 72px;
+
+		@include media-breakpoint-up(lg) {
+			padding: 48px 0 96px;
+		}
+	}
+}
+
+.elite-row--article {
+	row-gap: 24px;
+}

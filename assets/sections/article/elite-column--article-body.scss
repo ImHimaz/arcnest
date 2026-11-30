@@ -1,0 +1,172 @@
+// Label: Article Body
+// elite/column → Block Classes, under "Article". The article's text: the
+// short answer (Article Answer), headings, paragraphs, lists, quotes,
+// tables and images, at a reading measure, then the site check (Article
+// Check). Works for core and Elite text blocks alike.
+@use "../../styles/abstracts" as *;
+
+.elite-column--article-body > .column-inner {
+	max-width: 720px;
+	color: var(--wp--preset--color--text);
+
+	> * {
+		margin-top: 0;
+		margin-bottom: 20px;
+	}
+
+	> :where(p, .elite-paragraph, ul, ol) {
+
+		@include text-style("lead");
+		line-height: 1.75;
+	}
+
+	> :where(h2) {
+		margin: 44px 0 14px;
+		color: var(--wp--preset--color--contrast);
+
+		@include text-style("title-3");
+	}
+
+	> :where(h3) {
+		margin: 32px 0 10px;
+		color: var(--wp--preset--color--contrast);
+
+		@include text-style("title-5");
+	}
+
+	:where(ul, ol) {
+		padding-left: 1.3em;
+
+		li + li {
+			margin-top: 8px;
+		}
+	}
+
+	a:not(.elite-button__link) {
+		color: var(--wp--preset--color--primary);
+		text-decoration-thickness: 1px;
+		text-underline-offset: 3px;
+	}
+
+	.wp-block-quote {
+		margin: 32px 0;
+		padding: 4px 0 4px 22px;
+		border-left: 3px solid var(--wp--preset--color--accent);
+		color: var(--wp--preset--color--contrast);
+
+		@include text-style("title-5");
+		font-weight: 600;
+	}
+
+	// Tables scroll sideways inside their own box on phones.
+	.wp-block-table {
+		margin: 8px 0 28px;
+		overflow-x: auto;
+
+		table {
+			width: 100%;
+			border-collapse: collapse;
+
+			@include text-style("body");
+		}
+
+		th,
+		td {
+			padding: 12px 14px;
+			border: 0;
+			border-bottom: 1px solid var(--wp--preset--color--line);
+			text-align: left;
+		}
+
+		thead {
+			border-bottom: 2px solid var(--wp--preset--color--line);
+		}
+
+		th {
+			background: var(--wp--preset--color--surface);
+			color: var(--wp--preset--color--muted);
+
+			@include text-style("caption");
+			font-weight: 700;
+		}
+
+		figcaption {
+			margin-top: 8px;
+			color: var(--wp--preset--color--muted);
+
+			@include text-style("small");
+		}
+	}
+
+	.wp-block-image {
+		margin: 28px 0;
+
+		img {
+			border-radius: 14px;
+		}
+	}
+}
+
+// The short answer: the 40–60 words Google and AI answers quote.
+.elite-div--article-answer {
+	margin-bottom: 8px;
+	padding: 22px 24px;
+	border-radius: 16px;
+	background: var(--wp--preset--color--lilac);
+
+	@include media-breakpoint-up(md) {
+		padding: 26px 28px;
+	}
+
+	> .div-inner > * {
+		margin: 0;
+	}
+
+	> .div-inner > .elite-paragraph:not(.elite-paragraph--article-answer-label) {
+		color: var(--wp--preset--color--contrast);
+
+		@include text-style("lead");
+		font-weight: 500;
+	}
+}
+
+.elite-paragraph--article-answer-label {
+	margin-bottom: 8px !important;
+	color: var(--wp--preset--color--primary);
+
+	@include text-style("eyebrow");
+}
+
+// The site check at the end of every article.
+.elite-div--article-check {
+	margin-top: 44px !important;
+	padding: 28px;
+	border-radius: 18px;
+	background: var(--wp--preset--color--primary-900);
+	color: rgb(255 255 255 / 0.75);
+
+	@include media-breakpoint-up(md) {
+		padding: 32px 36px;
+	}
+
+	> .div-inner > * {
+		margin: 0;
+	}
+
+	h3 {
+		margin-bottom: 8px;
+		color: var(--wp--preset--color--base);
+	}
+}
+
+.elite-div--article-check-actions > .div-inner {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin-top: 20px;
+
+	.elite-button--ghost .elite-button__link {
+		border-color: rgb(255 255 255 / 0.35);
+		color: var(--wp--preset--color--base);
+	}
+}

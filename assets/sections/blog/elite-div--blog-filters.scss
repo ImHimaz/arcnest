@@ -1,0 +1,117 @@
+// Label: Blog Filters
+// elite/div → Block Classes, under "Blog". Above the articles: the topic
+// pills with their counts (they scroll sideways on phones) and the search
+// box, at the right from laptops.
+@use "../../styles/abstracts" as *;
+
+.elite-div--blog-filters {
+	margin: 0 0 32px;
+
+	@include media-breakpoint-up(lg) {
+		margin-bottom: 40px;
+	}
+
+	> .div-inner {
+		display: flex;
+		flex-direction: column-reverse;
+		gap: 16px;
+
+		@include media-breakpoint-up(lg) {
+			flex-direction: row;
+			gap: 32px;
+			align-items: center;
+			justify-content: space-between;
+		}
+	}
+
+	// "Topic" names the pills' group for screen readers.
+	.elite-filter--terms .elite-filter__label,
+	.elite-filter--search .elite-filter__label {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+
+	.elite-filter--terms {
+		min-width: 0;
+	}
+
+	.elite-filter__pills {
+		flex-wrap: nowrap;
+		overflow-x: auto;
+		margin: 0 -20px;
+		padding: 2px 20px;
+		scrollbar-width: none;
+
+		@include media-breakpoint-up(lg) {
+			flex-wrap: wrap;
+			overflow: visible;
+			margin: 0;
+			padding: 0;
+		}
+	}
+
+	.elite-filter__pill {
+		display: inline-flex;
+		flex: none;
+		gap: 8px;
+		align-items: center;
+		min-height: 40px;
+		padding: 0 16px;
+		border: 1px solid var(--wp--preset--color--line);
+		border-radius: 999px;
+		background: var(--wp--preset--color--base);
+		color: var(--wp--preset--color--contrast);
+
+		@include text-style("small");
+		font-weight: 700;
+		white-space: nowrap;
+
+		&:hover {
+			border-color: var(--wp--preset--color--lilac-mid);
+		}
+
+		&.is-active {
+			border-color: var(--wp--preset--color--contrast);
+			background: var(--wp--preset--color--contrast);
+			color: var(--wp--preset--color--base);
+		}
+	}
+
+	// The count, "(7)", lighter than the topic.
+	.elite-filter__count {
+		color: var(--wp--preset--color--muted);
+		font-weight: 600;
+
+		.is-active & {
+			color: rgb(255 255 255 / 0.7);
+		}
+	}
+
+	.elite-filter--search {
+		width: 100%;
+
+		@include media-breakpoint-up(lg) {
+			flex: 0 0 340px;
+		}
+	}
+
+	.elite-filter__input {
+		width: 100%;
+		min-height: 52px;
+		padding-left: 46px;
+		border: 1px solid var(--wp--preset--color--line);
+		border-radius: 12px;
+		background: var(--wp--preset--color--base) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23625a6b' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") 16px center / 18px no-repeat;
+
+		@include text-style("body");
+	}
+
+	// The search box filters as you type; Enter still searches.
+	.elite-filter__button {
+		display: none;
+	}
+}
