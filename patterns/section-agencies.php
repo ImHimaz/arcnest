@@ -71,7 +71,7 @@ $wp_elite_button(
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li><?php esc_html_e( 'A small first project to try us out', 'wp-elite' ); ?></li>
+<li><?php esc_html_e( 'One page built free, to try us out', 'wp-elite' ); ?></li>
 <!-- /wp:list-item --></ul>
 <!-- /wp:list --></div></div>
 <!-- /wp:elite/div --></div></div></section>

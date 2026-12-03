@@ -4,7 +4,7 @@
  * Slug: wp-elite/page-white-label
  * Categories: wp-elite, featured
  * Keywords: service, white-label, agencies, partners
- * Description: The White-label development page for agencies: hero with how partnering works, why agencies work with us, what you get (nine items), how it works (four steps), "Start with one small project", questions, other services and the closing call to action.
+ * Description: The White-label development page for agencies: hero with how partnering works, why agencies work with us, what you get (nine items), how it works (four steps), "Try one page free", questions, other services and the closing call to action.
  * Post Types: page
  *
  * @package WpElite
@@ -74,13 +74,13 @@ P\steps(
 	)
 );
 
-// "Start with one small project": the home page's agency box (its classes).
+// "Try one page free": the home page's agency box (its classes).
 P\section_open( __( 'Try us first', 'wp-elite' ), 'elite-section--agencies', 'agencies' );
 P\div_open( 'elite-div--agency-box' );
 P\div_open( 'elite-div--agency-text' );
 P\eyebrow( __( 'Try us first', 'wp-elite' ) );
-P\title( __( 'Start with one small project', 'wp-elite' ) );
-P\para( esc_html__( 'A landing page or a few templates is the easiest way to see our quality, speed and communication before you trust us with a full site.', 'wp-elite' ), 'elite-paragraph--agency-lead', 'lead' );
+P\title( __( 'Try one page free', 'wp-elite' ) );
+P\para( esc_html__( 'Send us one page of your next project and we’ll build it free, so you can judge our quality, speed and communication before you trust us with a full site.', 'wp-elite' ), 'elite-paragraph--agency-lead', 'lead' );
 P\div_open( 'elite-div--agency-actions' );
 P\button( __( 'Send a brief', 'wp-elite' ), '/contact/?service=white-label', 'elite-button--primary', 'arrow-right' );
 P\button( __( 'Book a 30-minute call', 'wp-elite' ), P\BOOKING_URL, 'elite-button--ghost' );
@@ -89,7 +89,7 @@ P\div_close();
 P\items(
 	'core-list--agency-points',
 	array(
-		esc_html__( 'A reduced rate on your first project', 'wp-elite' ),
+		esc_html__( 'One page of your next project, built free', 'wp-elite' ),
 		esc_html__( 'Your NDA signed before you share anything', 'wp-elite' ),
 		esc_html__( 'A fixed quote within two working days', 'wp-elite' ),
 		esc_html__( 'No retainer or long-term commitment', 'wp-elite' ),
