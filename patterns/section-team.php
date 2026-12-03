@@ -98,20 +98,6 @@ echo '<!-- wp:elite/button ' . wp_json_encode(
 	JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP
 ) . ' /-->'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Block attributes, JSON-encoded. 
 ?>
-
-<?php
-echo '<!-- wp:elite/button ' . wp_json_encode(
-	array(
-		'text'      => 'LinkedIn',
-		'link'      => array(
-			'url'           => 'https://www.linkedin.com/in/imhimaz/',
-			'opensInNewTab' => true,
-		),
-		'className' => 'elite-button--outline',
-	),
-	JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP
-) . ' /-->'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Block attributes, JSON-encoded. 
-?>
 </div></div>
 <!-- /wp:elite/div --></div></div>
 <!-- /wp:elite/column --></div>
