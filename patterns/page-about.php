@@ -19,7 +19,7 @@ P\service_hero(
 		'eyebrow'   => __( 'About Arcnest', 'wp-elite' ),
 		'title'     => __( 'A small studio for', 'wp-elite' ),
 		'highlight' => __( 'fast WordPress websites.', 'wp-elite' ),
-		'lead'      => __( 'Arcnest is a WordPress studio in Sri Lanka. We build websites on WordPress’s own editor, with no page builder and no yearly licence, so they load fast, are easy to edit and belong to you.', 'wp-elite' ),
+		'lead'      => __( 'Arcnest is a founder-led WordPress studio in Sri Lanka. We design, build and rebuild websites on WordPress’s own editor, with no page builder and no yearly licence, so they load fast on phones, are easy to edit and belong to you.', 'wp-elite' ),
 		'buttons'   => array(
 			array( __( 'Start a project', 'wp-elite' ), '/contact/', 'elite-button--secondary', 'arrow-right' ),
 			array( __( 'See our work', 'wp-elite' ), '#work', 'elite-button--outline' ),
@@ -28,7 +28,7 @@ P\service_hero(
 		'rows'      => array(
 			array( 'user', __( 'Founder-led', 'wp-elite' ), __( 'You work directly with the developer who builds your site.', 'wp-elite' ) ),
 			array( 'layers', __( 'Our own block toolkit', 'wp-elite' ), __( 'Elite Blocks and the WP Elite theme, behind every site we build.', 'wp-elite' ) ),
-			array( 'globe', __( 'Based in Sri Lanka', 'wp-elite' ), __( 'Working with clients in the UK, Australia and the US.', 'wp-elite' ) ),
+			array( 'globe', __( 'Based in Sri Lanka', 'wp-elite' ), __( 'Working with businesses and agencies in the UK, Australia and the US.', 'wp-elite' ) ),
 		),
 	)
 );

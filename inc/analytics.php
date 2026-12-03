@@ -10,7 +10,8 @@
  * footer's "Cookie settings" link opens the card again. Logged-in users
  * never see it and are never counted.
  *
- * Events sent after consent (view.js): generate_lead (a contact form sent),
+ * Events sent after consent (view.js): generate_lead (a contact form sent,
+ * with service and from_page so enquiries can be split by page),
  * book_call (a click to the booking page), site_check (the home page check).
  *
  * @package WpElite

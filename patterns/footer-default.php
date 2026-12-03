@@ -47,7 +47,7 @@ $wp_elite_column = static function ( string $title, array $links ) use ( $wp_eli
 <div class="wp-block-group site-footer__brand"><!-- wp:site-logo {"width":144,"className":"site-logo","eliteLogo":"secondary"} /-->
 
 <!-- wp:paragraph -->
-<p><?php esc_html_e( 'Fast WordPress websites that win customers. No page builder, no licence fees.', 'wp-elite' ); ?></p>
+<p><?php esc_html_e( 'A WordPress studio building fast websites on WordPress’s own editor, with no page builder and no yearly licence.', 'wp-elite' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 

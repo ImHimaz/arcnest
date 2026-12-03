@@ -93,13 +93,35 @@ function unload( id ) {
 }
 
 /**
+ * The path of the page on this site the visitor came from, or "(outside)".
+ *
+ * @return {string} A path such as "/white-label/".
+ */
+function fromPage() {
+	try {
+		const ref = new URL( document.referrer );
+		return ref.host === window.location.host ? ref.pathname : '(outside)';
+	} catch {
+		return '(outside)';
+	}
+}
+
+/**
  * The events this site counts (sent only once analytics is on).
  */
 function listen() {
 	// A contact form sent (Contact Form 7, inside Elite Form).
+	// Which service was picked (?service=white-label from a service page) and
+	// which page of this site the visitor came from, so enquiries can be
+	// split by page in GA4.
 	document.addEventListener( 'wpcf7mailsent', ( event ) =>
 		track( 'generate_lead', {
 			form_id: String( event.detail?.contactFormId || '' ),
+			service:
+				new URLSearchParams( window.location.search ).get(
+					'service'
+				) || '(none)',
+			from_page: fromPage(),
 		} )
 	);
 	document.addEventListener( 'click', ( event ) => {
