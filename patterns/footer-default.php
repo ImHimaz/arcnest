@@ -57,6 +57,7 @@ $wp_elite_column(
 	array(
 		array( __( 'Design & build', 'wp-elite' ), home_url( '/design-and-build/' ) ),
 		array( __( 'Rebuild', 'wp-elite' ), home_url( '/rebuild/' ) ),
+		array( __( 'Speed fix', 'wp-elite' ), home_url( '/speed-fix/' ) ),
 		array( __( 'Care plans', 'wp-elite' ), home_url( '/care-plans/' ) ),
 		array( __( 'White-label', 'wp-elite' ), home_url( '/white-label/' ) ),
 	)

@@ -4,7 +4,7 @@
  * Slug: wp-elite/section-services
  * Categories: wp-elite, featured
  * Keywords: services, doors, cards, design, rebuild, care, white-label
- * Description: "Everything your website needs": the heading beside a line, then two doors by situation ("Need a new website?" → Design & build, "Stuck on a slow page builder?" → Rebuild), side by side from tablets, with dashed lines down into a purple band (both lead to Care plans), then a slim line for agencies (White-label). Every card is clickable and they rise in one by one. Section class elite-section--services, ID services.
+ * Description: "Everything your website needs": the heading beside a line, then two doors by situation ("Need a new website?" → Design & build, "Stuck on a slow page builder?" → Rebuild), side by side from tablets, with dashed lines down into a purple band (both lead to Care plans), then two slim lines: a quick speed fix (Speed fix) and agencies (White-label). Every card is clickable and they rise in one by one. Section class elite-section--services, ID services.
  *
  * @package WpElite
  */
@@ -125,6 +125,17 @@ $wp_elite_service(
 <!-- /wp:elite/div -->
 
 <?php $wp_elite_service_button( __( 'See care plans', 'wp-elite' ), '/care-plans/', 'elite-button--primary' ); ?>
+</div></div>
+<!-- /wp:elite/div -->
+
+<!-- wp:elite/div {"className":"elite-div--service elite-div--service-agency"} -->
+<div class="elite-div elite-div--service elite-div--service-agency"><div class="div-inner"><!-- wp:elite/icon {"icon":"zap","size":{"desktop":18}} /-->
+
+<!-- wp:elite/paragraph {"className":"elite-paragraph--service-agency"} -->
+<p class="elite-paragraph elite-paragraph--service-agency"><strong><?php esc_html_e( 'Just need it faster?', 'wp-elite' ); ?></strong> <?php esc_html_e( 'We fix slow WordPress sites for a fixed $790, page builder and all.', 'wp-elite' ); ?></p>
+<!-- /wp:elite/paragraph -->
+
+<?php $wp_elite_service_button( __( 'See the speed fix', 'wp-elite' ), '/speed-fix/', 'elite-button--service-link' ); ?>
 </div></div>
 <!-- /wp:elite/div -->
 

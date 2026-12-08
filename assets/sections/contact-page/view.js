@@ -13,6 +13,7 @@ const STORAGE_KEY = 'arcnest-site-check';
 const SERVICES = {
 	'design-and-build': 'design',
 	rebuild: 'rebuild',
+	'speed-fix': 'speed fix',
 	'care-plans': 'care plan',
 	'white-label': 'white-label',
 };

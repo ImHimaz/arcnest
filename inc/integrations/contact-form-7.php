@@ -72,6 +72,7 @@ function contact_template(): string {
 	$services = array(
 		__( 'Design & build a new site', 'wp-elite' ),
 		__( 'Rebuild without a page builder', 'wp-elite' ),
+		__( 'Speed fix for a slow site', 'wp-elite' ),
 		__( 'A care plan', 'wp-elite' ),
 		__( 'White-label development (agencies)', 'wp-elite' ),
 		__( 'Not sure yet', 'wp-elite' ),

@@ -617,7 +617,7 @@ function plans( string $eyebrow, string $title, string $lead, array $plans, stri
 }
 
 /**
- * "Other services": links to the three other service pages (all four when
+ * "Other services": links to the four other service pages (all five when
  * $current isn't one).
  *
  * @param string $current This page's slug.
@@ -627,6 +627,7 @@ function related( string $current, string $eyebrow = '' ): void {
 	$all = array(
 		'design-and-build' => __( 'Design & build', 'wp-elite' ),
 		'rebuild'          => __( 'Rebuild without a page builder', 'wp-elite' ),
+		'speed-fix'        => __( 'Speed fix', 'wp-elite' ),
 		'care-plans'       => __( 'Care plans', 'wp-elite' ),
 		'white-label'      => __( 'White-label development', 'wp-elite' ),
 	);

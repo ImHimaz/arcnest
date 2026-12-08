@@ -30,6 +30,30 @@ $wp_elite_check(
 	)
 );
 
+// Every ?service= link on a service page needs an option to choose: the
+// contact page's script picks the option whose text has the service's word
+// (assets/sections/contact-page/view.js).
+$wp_elite_words = array(
+	'design-and-build' => 'design',
+	'rebuild'          => 'rebuild',
+	'speed-fix'        => 'speed fix',
+	'care-plans'       => 'care plan',
+	'white-label'      => 'white-label',
+);
+$wp_elite_found = array();
+foreach ( glob( get_theme_file_path( 'patterns/page-*.php' ) ) as $wp_elite_file ) {
+	preg_match_all( '/\?service=([a-z-]+)/', (string) file_get_contents( $wp_elite_file ), $wp_elite_m ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- A local theme file.
+	$wp_elite_found = array_merge( $wp_elite_found, $wp_elite_m[1] );
+}
+$wp_elite_missing = array();
+foreach ( array_unique( $wp_elite_found ) as $wp_elite_service ) {
+	$wp_elite_word = $wp_elite_words[ $wp_elite_service ] ?? '';
+	if ( '' === $wp_elite_word || ! str_contains( strtolower( $wp_elite_template ), $wp_elite_word ) ) {
+		$wp_elite_missing[] = $wp_elite_service;
+	}
+}
+$wp_elite_check( 'Each ?service= link on a service page has its option (speed-fix included)', array( array(), true ), array( $wp_elite_missing, in_array( 'speed-fix', $wp_elite_found, true ) ) );
+
 // As on a page: CF7 registers its script (and the theme's hook runs: no
 // form yet).
 do_action( 'wp_enqueue_scripts' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core's hook, fired as a page does.
