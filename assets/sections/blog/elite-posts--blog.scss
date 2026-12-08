@@ -335,8 +335,11 @@
 	}
 }
 
-// The free site check in the grid (inc/blog.php).
+// The free site check in the grid (inc/blog.php), with the covers' ring
+// at its corner.
 .blog-check {
+	position: relative;
+	overflow: hidden;
 	display: flex;
 	flex: 1;
 	flex-direction: column;
@@ -346,6 +349,24 @@
 	border-radius: 20px;
 	background: var(--wp--preset--color--primary);
 	color: var(--wp--preset--color--base);
+
+	&::after {
+		content: "";
+		position: absolute;
+		right: -90px;
+		bottom: -120px;
+		width: 340px;
+		height: 340px;
+		border: 44px solid var(--wp--preset--color--accent);
+		border-radius: 50%;
+		opacity: 0.12;
+		pointer-events: none;
+	}
+
+	> * {
+		position: relative;
+		z-index: 1;
+	}
 
 	&__eyebrow {
 		margin: 0;
