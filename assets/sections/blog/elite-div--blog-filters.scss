@@ -1,6 +1,7 @@
 // Label: Blog Filters
 // elite/div → Block Classes, under "Blog". Above the articles: the topic
-// pills with their counts (they scroll sideways on phones) and the search
+// pills with their counts (they scroll sideways on phones, fading at the
+// right edge) and the search
 // box, at the right from laptops.
 @use "../../styles/abstracts" as *;
 
@@ -45,12 +46,15 @@
 		margin: 0 -20px;
 		padding: 2px 20px;
 		scrollbar-width: none;
+		// A fade at the right edge says there are more to scroll to.
+		mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent);
 
 		@include media-breakpoint-up(lg) {
 			flex-wrap: wrap;
 			overflow: visible;
 			margin: 0;
 			padding: 0;
+			mask-image: none;
 		}
 	}
 

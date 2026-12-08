@@ -1,12 +1,19 @@
 // Label: Start Here
 // elite/posts → Block Classes, under "Blog Hero". The posts marked Featured
-// (up to three) as a numbered reading list in a white panel: a heading and
-// a line, then each post's title with its topic and reading time. Elite
-// Posts prints nothing when no post is featured.
+// (up to three) as a numbered reading list in a white panel, from laptops:
+// a heading and a line, then each post's title with its topic and reading
+// time. Elite Posts prints nothing when no post is featured.
 @use "../../styles/abstracts" as *;
 
 .elite-posts--start-here {
 	--elite-posts-gap: 0;
+
+	// Laptops only: on phones and tablets it sits above the articles and
+	// pushes the first one far down, and its posts are in the grid below.
+	@include media-breakpoint-down(lg) {
+		display: none;
+	}
+
 	padding: 24px;
 	border: 1px solid var(--wp--preset--color--line);
 	border-radius: 20px;

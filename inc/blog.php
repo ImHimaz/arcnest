@@ -225,12 +225,15 @@ add_filter( 'render_block_elite/posts', __NAMESPACE__ . '\\front', 10, 2 );
  */
 function check_card(): string {
 	return sprintf(
-		'<aside class="blog-check"><div><p class="blog-check__eyebrow">%1$s</p><h2 class="blog-check__title">%2$s</h2><p class="blog-check__text">%3$s</p></div><form class="blog-check__form" action="%4$s" method="get"><label class="screen-reader-text" for="blog-check-url">%5$s</label><input id="blog-check-url" name="check" type="text" inputmode="url" autocomplete="url" placeholder="yourwebsite.com" required maxlength="200"><button type="submit" class="wp-element-button">%6$s</button></form></aside>',
+		'<aside class="blog-check"><div><p class="blog-check__eyebrow">%1$s</p><h2 class="blog-check__title">%2$s</h2><p class="blog-check__text">%3$s</p><ul class="blog-check__list"><li>%7$s</li><li>%8$s</li><li>%9$s</li></ul></div><form class="blog-check__form" action="%4$s" method="get"><label class="screen-reader-text" for="blog-check-url">%5$s</label><input id="blog-check-url" name="check" type="text" inputmode="url" autocomplete="url" placeholder="yourwebsite.com" required maxlength="200"><button type="submit" class="wp-element-button">%6$s</button></form></aside>',
 		esc_html__( 'Free site check', 'wp-elite' ),
 		esc_html__( 'How fast is your site on a phone?', 'wp-elite' ),
 		esc_html__( 'Your Google PageSpeed score and what slows it, in under a minute.', 'wp-elite' ),
 		esc_url( home_url( '/#check' ) ),
 		esc_html__( 'Your website', 'wp-elite' ),
-		esc_html__( 'Check my site', 'wp-elite' )
+		esc_html__( 'Check my site', 'wp-elite' ),
+		esc_html__( 'Your phone score from Google PageSpeed', 'wp-elite' ),
+		esc_html__( 'What slows your site down', 'wp-elite' ),
+		esc_html__( 'Side by side with our demo site', 'wp-elite' )
 	);
 }

@@ -124,6 +124,12 @@
 				min-height: 300px;
 			}
 
+			// The figure in the middle of the tall cover, not lost at its foot.
+			.blog-cover {
+				justify-content: center;
+				padding: 36px;
+			}
+
 			.elite-div--blog-card-body {
 				align-self: center;
 				padding: 12px 10px;
@@ -132,6 +138,14 @@
 			.blog-cover__figure {
 
 				@include text-style("display-2");
+			}
+
+			.blog-cover__line {
+				max-width: 30ch;
+				margin-top: 12px;
+
+				@include text-style("body");
+				font-weight: 600;
 			}
 
 			.wp-block-post-title {
@@ -352,6 +366,34 @@
 		color: rgb(255 255 255 / 0.75);
 
 		@include text-style("body-small");
+	}
+
+	// What the check shows, ticked.
+	&__list {
+		display: grid;
+		gap: 8px;
+		margin: 16px 0 0;
+		padding: 0;
+		list-style: none;
+		color: var(--wp--preset--color--base);
+
+		@include text-style("small");
+
+		li {
+			position: relative;
+			padding-left: 26px;
+
+			&::before {
+				content: "";
+				position: absolute;
+				top: 0.2em;
+				left: 0;
+				width: 16px;
+				height: 16px;
+				border-radius: 50%;
+				background: var(--wp--preset--color--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2326062f' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E") center / 10px no-repeat;
+			}
+		}
 	}
 
 	&__form {
