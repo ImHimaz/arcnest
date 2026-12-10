@@ -21,9 +21,26 @@
 
 	.elite-row {
 		row-gap: 32px;
+	}
 
-		@include media-breakpoint-up(lg) {
-			align-items: center;
+	// From laptops: the heading and line start at the top and stay in view
+	// (28px under the 76px sticky header, below the admin bar when logged
+	// in) while the results run longer; the check box sits in the middle
+	// while it's the shorter side. Doubled class: beats the row's saved
+	// "align: center" (Elite Row's .has-e-align-laptop).
+	@include media-breakpoint-up(lg) {
+
+		.elite-row.elite-row {
+			align-items: flex-start;
+		}
+
+		.elite-column:first-child {
+			position: sticky;
+			top: calc(104px + var(--wp-admin--admin-bar--height, 0px));
+		}
+
+		.elite-column:last-child {
+			align-self: center;
 		}
 	}
 }

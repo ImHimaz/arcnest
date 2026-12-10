@@ -39,6 +39,18 @@ $wp_elite_check(
 $wp_elite_check( 'Check: counts script files', 4, $wp_elite_page['scripts'] );
 $wp_elite_check( 'Check: counts stylesheets (not preloads)', 4, $wp_elite_page['styles'] );
 $wp_elite_check( 'Check: knows it is WordPress', true, $wp_elite_page['wordpress'] );
+$wp_elite_check(
+	'Check: a site that writes about Elementor (text, links, captions) is not an Elementor site',
+	array(),
+	page_findings(
+		'<html><body class="home"><p>Keep your design, lose Elementor, Divi or WPBakery.</p>'
+		. '<a href="/blog/is-elementor-slowing-your-site-down/">Is Elementor slow?</a>'
+		. '<a href="https://httparchive.org/reports/techreport/tech?tech=Elementor,Gutenberg">data</a>'
+		. '<figcaption>Prices from elementor.com</figcaption><p>No et_pb_ or vc_row here.</p></body></html>',
+		'https://arcnest.example/'
+	)['builders']
+);
+$wp_elite_check( 'Check: Divi found by its classes', array( 'Divi' ), page_findings( '<div class="et_pb_section et_pb_section_0">x</div>', 'https://d.example/' )['builders'] );
 $wp_elite_check( 'Check: a plain site has no builder', array(), page_findings( '<html><body><p>Hi</p></body></html>', 'https://a.example/' )['builders'] );
 
 $wp_elite_metric = static fn( string $category, int $p ): array => array(

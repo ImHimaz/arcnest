@@ -137,7 +137,7 @@ function check( \WP_REST_Request $request ) {
 		return new \WP_Error( 'check_url', __( 'That doesnât look like a public website address. Try something like yourwebsite.com.', 'wp-elite' ), array( 'status' => 400 ) );
 	}
 
-	$kept_key = 'arcnest_check3_' . md5( untrailingslashit( strtolower( $url ) ) );
+	$kept_key = 'arcnest_check4_' . md5( untrailingslashit( strtolower( $url ) ) );
 	$kept     = get_transient( $kept_key );
 	if ( is_array( $kept ) ) {
 		return rest_ensure_response( $kept );
@@ -275,24 +275,25 @@ function field_data( ?array $data ): ?array {
  * @return array{read:bool,WordPress:bool,builders:list<string>,addons:list<string>,twice:list<array{name:string,sources:int}>,scripts:int,styles:int}
  */
 function page_findings( string $html, string $url ): array {
+	// Only the tags (not the words on the page or in links' text): a site
+	// that writes about Elementor isn't built with it. Each builder by its
+	// own files or the classes it puts on the page.
+	preg_match_all( '#<[a-z][^>]*>#i', $html, $m );
+	$tags     = implode( "\n", $m[0] );
 	$builders = array();
-	if ( preg_match( '/elementor/i', $html ) ) {
-		$builders[] = 'Elementor';
-	}
-	if ( preg_match( '#et_pb_|/Divi/#', $html ) ) {
-		$builders[] = 'Divi';
-	}
-	if ( preg_match( '/js_composer|vc_row/', $html ) ) {
-		$builders[] = 'WPBakery';
-	}
-	if ( str_contains( $html, 'fl-builder' ) ) {
-		$builders[] = 'Beaver Builder';
-	}
-	if ( str_contains( $html, 'brxe-' ) ) {
-		$builders[] = 'Bricks';
-	}
-	if ( str_contains( $html, 'oxygen-' ) && str_contains( $html, 'ct-section' ) ) {
-		$builders[] = 'Oxygen';
+	foreach (
+		array(
+			'Elementor'      => '#/wp-content/plugins/elementor(?:-pro)?/|data-elementor-type|class=["\'][^"\']*\belementor-(?:section|element|widget|kit-\d)#i',
+			'Divi'           => '#/wp-content/themes/Divi/|/wp-content/plugins/divi-builder/|class=["\'][^"\']*\bet_pb_(?:section|row|module)#i',
+			'WPBakery'       => '#/wp-content/plugins/js_composer|class=["\'][^"\']*\b(?:vc_row|wpb_row|wpb_wrapper)\b#i',
+			'Beaver Builder' => '#/wp-content/plugins/(?:bb-plugin|beaver-builder-lite-version)/|class=["\'][^"\']*\bfl-builder-content#i',
+			'Bricks'         => '#/wp-content/themes/bricks/|class=["\'][^"\']*\bbrxe-#i',
+			'Oxygen'         => '#/wp-content/plugins/oxygen/|class=["\'][^"\']*\bct-section\b#i',
+		) as $name => $pattern
+	) {
+		if ( preg_match( $pattern, $tags ) ) {
+			$builders[] = $name;
+		}
 	}
 
 	preg_match_all( '#wp-content/plugins/([^/"\'?]+)/#i', $html, $m );
