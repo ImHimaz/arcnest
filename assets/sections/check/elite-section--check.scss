@@ -176,6 +176,55 @@
 		}
 	}
 
+	// What the page loads (view.js adds it under the table): label left,
+	// value right, a muted note under the value.
+	.site-check__findings {
+		margin: 16px 0 0;
+
+		@include text-style("small");
+	}
+
+	.site-check__finding {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+		gap: 12px;
+		padding: 10px 0;
+		border-bottom: 1px solid var(--wp--preset--color--line);
+
+		dt {
+			color: var(--wp--preset--color--text);
+			font-weight: 600;
+		}
+
+		dd {
+			margin: 0;
+			text-align: right;
+		}
+
+		strong {
+			display: block;
+			color: var(--wp--preset--color--primary);
+			font-weight: 800;
+		}
+	}
+
+	.site-check__finding-note {
+		display: block;
+		margin-top: 2px;
+		color: var(--wp--preset--color--muted);
+		overflow-wrap: anywhere;
+
+		@include text-style("caption");
+	}
+
+	.site-check__source {
+		margin-bottom: 0;
+
+		a {
+			color: var(--wp--preset--color--primary);
+		}
+	}
+
 	.site-check__cta {
 		display: flex;
 		justify-content: center;

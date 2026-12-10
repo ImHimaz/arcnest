@@ -37,6 +37,142 @@ function format( key, value ) {
 	return String( value );
 }
 
+// Medians of the 53 page-builder homepages in our study (Dec 2026).
+const TYPICAL = { scripts: 22, styles: 24 };
+const STUDY = '/blog/page-builder-problems-53-business-websites/';
+
+/**
+ * The findings under the scores, as [label, value, note] rows.
+ *
+ * @param {Object} data The route's response.
+ * @return {Array<Array<string>>} Rows.
+ */
+function findings( data ) {
+	const rows = [];
+	const field = data.field;
+	if ( field ) {
+		const where = field.scope === 'page' ? 'this page' : 'your whole site';
+		const names = {
+			lcp: 'how fast the main content shows',
+			inp: 'how fast it responds to taps',
+			cls: 'how much the layout jumps',
+		};
+		const failing = ( field.failing || [] ).map( ( key ) => names[ key ] );
+		const below = failing.length
+			? `Below Google’s “good” line on ${ failing.join( ' and ' ) }. `
+			: '';
+		rows.push( [
+			'Real visitors on phones',
+			field.passes ? 'Passes Core Web Vitals' : 'Fails Core Web Vitals',
+			`Google’s data for ${ where }, last 28 days. ${ below }Main content shown in ${ format(
+				'lcp',
+				field.lcp
+			) } (good: 2.5 s or less).`,
+		] );
+	} else {
+		rows.push( [
+			'Real visitors on phones',
+			'No data yet',
+			'Google needs more visitors before it publishes real-visitor numbers.',
+		] );
+	}
+
+	const page = data.page || {};
+	if ( ! page.read ) {
+		rows.push( [
+			'Page code',
+			'Couldn’t read it',
+			'The site blocks automated requests, so we can’t list what it loads.',
+		] );
+		return rows;
+	}
+	if ( ! page.wordpress ) {
+		rows.push( [
+			'Page builder',
+			'None found',
+			'This doesn’t look like a WordPress site.',
+		] );
+	} else {
+		rows.push( [
+			'Page builder',
+			page.builders.length ? page.builders.join( ', ' ) : 'None found',
+			'',
+		] );
+	}
+	if ( page.builders.length || page.addons.length ) {
+		rows.push( [
+			'Builder add-ons',
+			page.addons.length ? String( page.addons.length ) : 'None',
+			page.addons.join( ', ' ),
+		] );
+	}
+	rows.push( [
+		'Same library loaded twice',
+		page.twice.length ? 'Yes' : 'None found',
+		page.twice
+			.map( ( item ) => `${ item.name } from ${ item.sources } places` )
+			.join( '; ' ),
+	] );
+	rows.push( [
+		'Script files',
+		String( page.scripts ),
+		`Typical: ${ TYPICAL.scripts }`,
+	] );
+	rows.push( [
+		'Stylesheets',
+		String( page.styles ),
+		`Typical: ${ TYPICAL.styles }`,
+	] );
+	return rows;
+}
+
+/**
+ * Show the findings in the box, under the scores table.
+ *
+ * @param {HTMLElement} result The .site-check__result element.
+ * @param {Object}      data   The route's response.
+ */
+function showFindings( result, data ) {
+	let list = result.querySelector( '.site-check__findings' );
+	if ( ! list ) {
+		list = document.createElement( 'dl' );
+		list.className = 'site-check__findings';
+		result.querySelector( '.site-check__table' ).after( list );
+
+		const source = document.createElement( 'p' );
+		source.className = 'site-check__note site-check__source';
+		source.append(
+			'Typical = the median of 53 page-builder homepages we checked. '
+		);
+		const link = document.createElement( 'a' );
+		link.href = STUDY;
+		link.textContent = 'What we found';
+		source.append( link );
+		list.after( source );
+	}
+
+	list.replaceChildren(
+		...findings( data ).map( ( [ label, value, note ] ) => {
+			const row = document.createElement( 'div' );
+			row.className = 'site-check__finding';
+			const term = document.createElement( 'dt' );
+			term.textContent = label;
+			const detail = document.createElement( 'dd' );
+			const strong = document.createElement( 'strong' );
+			strong.textContent = value;
+			detail.append( strong );
+			if ( note ) {
+				const small = document.createElement( 'span' );
+				small.className = 'site-check__finding-note';
+				small.textContent = note;
+				detail.append( small );
+			}
+			row.append( term, detail );
+			return row;
+		} )
+	);
+}
+
 /**
  * Set up one check box.
  *
@@ -86,6 +222,7 @@ function setUp( box ) {
 					data[ cell.dataset.check ]
 				);
 			} );
+			showFindings( result, data );
 			result.hidden = false;
 			status.textContent = `Results for ${ new URL( data.url ).host }.`;
 		} catch ( error ) {
@@ -114,7 +251,15 @@ function setUp( box ) {
 			) }, LCP ${ format( 'lcp', last.lcp ) }, page weight ${ format(
 				'weight',
 				last.weight
-			) }.`;
+			) }.` +
+			( last.page?.builders?.length
+				? ` Builder: ${ last.page.builders.join( ', ' ) }.`
+				: '' ) +
+			( last.field
+				? ` Real visitors: ${
+						last.field.passes ? 'passes' : 'fails'
+					} Core Web Vitals.`
+				: '' );
 		const website = document.querySelector(
 			'#contact input[name="your-website"]'
 		);
