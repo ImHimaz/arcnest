@@ -19,11 +19,15 @@
 	}
 
 	.wp-block-post-title {
-		margin: 0 0 22px;
+		margin: 0 0 28px;
 		color: var(--wp--preset--color--contrast);
 
 		@include text-style("title-2");
 		text-wrap: balance;
+
+		@include media-breakpoint-up(lg) {
+			margin-bottom: 32px;
+		}
 	}
 }
 
@@ -40,11 +44,15 @@
 	display: flex;
 	flex-wrap: wrap;
 	gap: 0 6px;
-	margin-bottom: 18px;
+	margin-bottom: 28px;
 	color: var(--wp--preset--color--muted);
 
 	@include text-style("small");
 	font-weight: 600;
+
+	@include media-breakpoint-up(lg) {
+		margin-bottom: 36px;
+	}
 
 	> * {
 		margin: 0;
@@ -71,7 +79,7 @@
 	display: flex;
 	gap: 10px;
 	align-items: center;
-	margin: 0 0 14px;
+	margin: 0 0 18px;
 	color: var(--wp--preset--color--primary);
 
 	@include text-style("eyebrow");
@@ -97,12 +105,18 @@
 	align-items: center;
 }
 
+// The logo sits inside the circle with room around it: the padding shows
+// the same purple as the logo's own background.
 .elite-image--byline {
+	box-sizing: border-box;
 	flex: none;
 	width: 46px;
+	aspect-ratio: 1;
 	margin: 0;
+	padding: 7px;
 	overflow: hidden;
 	border-radius: 50%;
+	background: var(--wp--preset--color--primary);
 
 	img {
 		display: block;

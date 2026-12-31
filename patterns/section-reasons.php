@@ -36,7 +36,7 @@ $wp_elite_reason = static function ( string $num, string $title, string $text ):
 
 // The comparison: label, Arcnest, a typical page-builder site.
 $wp_elite_rows = array(
-	array( __( 'Yearly licence to keep it running', 'wp-elite' ), __( 'None', 'wp-elite' ), __( '$60–$228 a year (Elementor Pro)', 'wp-elite' ) ),
+	array( __( 'Yearly licence to keep it running', 'wp-elite' ), __( 'None', 'wp-elite' ), __( '$60–$180 a year for one site (Elementor Pro)', 'wp-elite' ) ),
 	array( __( 'Mobile speed', 'wp-elite' ), __( 'Passes Core Web Vitals', 'wp-elite' ), __( '36% of Elementor sites pass', 'wp-elite' ) ),
 	array( __( 'Who can work on it', 'wp-elite' ), __( 'Any WordPress developer', 'wp-elite' ), __( 'Developers who know that builder', 'wp-elite' ) ),
 	array( __( 'Editing', 'wp-elite' ), __( 'WordPress’s own editor, custom blocks', 'wp-elite' ), __( 'Builder panels, easy to break the layout', 'wp-elite' ) ),

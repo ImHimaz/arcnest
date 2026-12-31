@@ -76,7 +76,7 @@ P\steps(
 
 // Before and after: label, after the rebuild, on a page builder.
 $wp_elite_rows = array(
-	array( __( 'Yearly licence to keep it running', 'wp-elite' ), __( 'None', 'wp-elite' ), __( '$60–$228 a year (Elementor Pro)', 'wp-elite' ) ),
+	array( __( 'Yearly licence to keep it running', 'wp-elite' ), __( 'None', 'wp-elite' ), __( '$60–$180 a year for one site (Elementor Pro)', 'wp-elite' ) ),
 	array( __( 'Page weight, same design', 'wp-elite' ), '363 KB', '724 KB' ),
 	array( __( 'Fully loaded on a budget phone', 'wp-elite' ), '6.9 s', '11.5 s' ),
 	array( __( 'Accessibility score', 'wp-elite' ), '100', '88' ),
